@@ -1,0 +1,416 @@
+{% set prefix = '' if lang == 'en' else '/' + (lang if lang else 'sk') %}
+<!-- Cookie Consent Banner (struktura podla autopozicovna.sk, farby 404watcher) -->
+<style>
+    .cookie {
+        position: fixed;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 9999;
+        display: none;
+        justify-content: center;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .cookie--visible {
+        display: flex;
+    }
+
+    @media (min-width: 640px) {
+        .cookie {
+            bottom: 1.5rem;
+        }
+    }
+
+    .cookie__card {
+        width: 100%;
+        max-width: 600px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+        /* Poistka: box nikdy nesmie presiahnut viewport (odseknuty vrch na mobile) */
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+    }
+
+    .cookie__title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+        letter-spacing: -0.01em;
+    }
+
+    .cookie__text {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: #64748b;
+        margin-bottom: 1.25rem;
+        font-weight: 500;
+    }
+
+    .cookie__link {
+        color: #2563eb;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-weight: 700;
+    }
+
+    .cookie__options {
+        display: none;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 1.1rem;
+    }
+
+    .cookie--settings .cookie__options {
+        display: flex;
+    }
+
+    .cookie__option {
+        display: flex;
+        gap: 0.7rem;
+        cursor: pointer;
+    }
+
+    .cookie__option--locked {
+        cursor: default;
+    }
+
+    .cookie__option input {
+        margin-top: 0.2rem;
+        width: 1.05rem;
+        height: 1.05rem;
+        flex-shrink: 0;
+        accent-color: #2563eb;
+        cursor: inherit;
+    }
+
+    .cookie__option-title {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: #0f172a;
+    }
+
+    .cookie__option-title em {
+        font-style: normal;
+        font-weight: 500;
+        color: #94a3b8;
+        font-size: 0.8125rem;
+    }
+
+    .cookie__option-desc {
+        display: block;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: #64748b;
+    }
+
+    .cookie__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .cookie__btn {
+        flex: 0 1 auto;
+        border: none;
+        border-radius: 12px;
+        padding: 0.7rem 1.2rem;
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .cookie__btn:active {
+        transform: scale(0.96);
+    }
+
+    .cookie__btn--ghost {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .cookie__btn--ghost:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .cookie__btn--primary {
+        background: #2563eb;
+        color: #ffffff;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+    }
+
+    .cookie__btn--primary:hover {
+        background: #1d4ed8;
+    }
+
+    /* Kratsi text "Povolit vse" len na mobile, plny "Povolit a pokracovat" na desktope */
+    .cookie__label-short {
+        display: none;
+    }
+
+    /* Kratke popisy volieb len na mobile, plne na desktope */
+    .cookie__desc-short {
+        display: none;
+    }
+
+    /* Mobil: 3 tlacidla nasilu do jedneho riadka (rovnaka sirka, mensie odsadenie a text). */
+    @media (max-width: 560px) {
+        .cookie__card {
+            padding: 1rem 1.1rem;
+        }
+
+        .cookie__title {
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .cookie__text {
+            font-size: 0.8125rem;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
+        }
+
+        .cookie__options {
+            gap: 0.6rem;
+            margin-bottom: 0.9rem;
+            padding-top: 0.8rem;
+        }
+
+        .cookie__option-title {
+            font-size: 0.8125rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .cookie__option-desc {
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .cookie__desc-full {
+            display: none;
+        }
+
+        .cookie__desc-short {
+            display: inline;
+        }
+
+        .cookie__label-full {
+            display: none;
+        }
+
+        .cookie__label-short {
+            display: inline;
+        }
+
+        .cookie__actions {
+            flex-wrap: nowrap;
+            gap: 0.4rem;
+        }
+
+        .cookie__btn {
+            flex: 1 1 0;
+            min-width: 0;
+            white-space: nowrap;
+            padding: 0.6rem 0.3rem;
+            font-size: clamp(0.6rem, 2.7vw, 0.8125rem);
+        }
+    }
+</style>
+
+<div id="cookie-banner" class="cookie" role="dialog" aria-label="{{ t.cookie.settings_link }}">
+    <div class="cookie__card">
+        <h2 class="cookie__title" id="cookie-title">{{ t.cookie.title }}</h2>
+        <p class="cookie__text">
+            {{ t.cookie.text }}
+            <a href="{{ prefix }}/privacy" class="cookie__link">{{ t.cookie.privacy_link }}</a>
+        </p>
+
+        <div class="cookie__options">
+            <label class="cookie__option cookie__option--locked">
+                <input type="checkbox" checked disabled aria-label="{{ t.cookie.essential_title }}">
+                <span>
+                    <span class="cookie__option-title">{{ t.cookie.essential_title }} <em>{{ t.cookie.always_active }}</em></span>
+                    <span class="cookie__option-desc"><span class="cookie__desc-full">{{ t.cookie.essential_desc }}</span><span class="cookie__desc-short">{{ t.cookie.essential_desc_short }}</span></span>
+                </span>
+            </label>
+
+            <label class="cookie__option">
+                <input type="checkbox" id="cookie-analytics">
+                <span>
+                    <span class="cookie__option-title">{{ t.cookie.analytics_title }}</span>
+                    <span class="cookie__option-desc"><span class="cookie__desc-full">{{ t.cookie.analytics_desc }}</span><span class="cookie__desc-short">{{ t.cookie.analytics_desc_short }}</span></span>
+                </span>
+            </label>
+
+            <label class="cookie__option">
+                <input type="checkbox" id="cookie-marketing">
+                <span>
+                    <span class="cookie__option-title">{{ t.cookie.marketing_title }}</span>
+                    <span class="cookie__option-desc"><span class="cookie__desc-full">{{ t.cookie.marketing_desc }}</span><span class="cookie__desc-short">{{ t.cookie.marketing_desc_short }}</span></span>
+                </span>
+            </label>
+        </div>
+
+        <div class="cookie__actions">
+            <button type="button" id="cookie-btn-manage" class="cookie__btn cookie__btn--ghost" onclick="cookieShowSettings()">{{ t.cookie.manage }}</button>
+            <button type="button" id="cookie-btn-save" class="cookie__btn cookie__btn--ghost" style="display: none;" onclick="cookieConsent('selected')">{{ t.cookie.save_selected }}</button>
+            <button type="button" class="cookie__btn cookie__btn--ghost" onclick="cookieConsent('none')">{{ t.cookie.reject_all }}</button>
+            <button type="button" class="cookie__btn cookie__btn--primary" onclick="cookieConsent('all')"><span class="cookie__label-full">{{ t.cookie.accept_all }}</span><span class="cookie__label-short">{{ t.cookie.accept_all_short }}</span></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var STORAGE_KEY = 'cookie_consent_v2';
+        // Po roku si suhlas vyziadame znovu (odporucana prax: opakovany suhlas po 6 az 12 mes.)
+        var CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+
+        // Google Consent Mode v2: default vsetko denied, nastavene PRED nacitanim gtag.js.
+        // Umoznuje Googlu modelovat konverzie a je povinny pre Google Ads v EEA.
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = window.gtag || gtag;
+        window.gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+
+        // Preklopi checkboxy banneru na consent mode signaly (analytika -> GA4, marketing -> Ads/remarketing).
+        // Vola sa pri kazdej zmene volby, takze funguje aj odvolanie uz udeleneho suhlasu.
+        function updateGoogleConsent(analytics, marketing) {
+            window.gtag('consent', 'update', {
+                analytics_storage: analytics ? 'granted' : 'denied',
+                ad_storage: marketing ? 'granted' : 'denied',
+                ad_user_data: marketing ? 'granted' : 'denied',
+                ad_personalization: marketing ? 'granted' : 'denied'
+            });
+        }
+
+        function readConsent() {
+            var stored = null;
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) stored = JSON.parse(raw);
+            } catch (e) {
+                stored = null;
+            }
+            if (!stored) return null;
+            // ts (Date.now()) v novom formate; timestamp (ISO string) v starom formate
+            var ts = typeof stored.ts === 'number' ? stored.ts : Date.parse(stored.timestamp || '');
+            if (!ts || Date.now() - ts > CONSENT_MAX_AGE_MS) return null;
+            return stored;
+        }
+
+        function persist(analytics, marketing) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    analytics: !!analytics,
+                    marketing: !!marketing,
+                    ts: Date.now()
+                }));
+            } catch (e) { /* ignore */ }
+            hideBanner();
+            loadTrackers(analytics, marketing);
+        }
+
+        window.cookieConsent = function (type) {
+            if (type === 'all') {
+                persist(true, true);
+            } else if (type === 'none') {
+                persist(false, false);
+            } else {
+                persist(
+                    document.getElementById('cookie-analytics').checked,
+                    document.getElementById('cookie-marketing').checked
+                );
+            }
+        };
+
+        window.cookieShowSettings = function () {
+            var banner = document.getElementById('cookie-banner');
+            banner.classList.add('cookie--settings');
+            document.getElementById('cookie-title').innerText = '{{ t.cookie.settings_link }}';
+            document.getElementById('cookie-btn-manage').style.display = 'none';
+            document.getElementById('cookie-btn-save').style.display = '';
+        };
+
+        function showBanner(withSettings) {
+            var banner = document.getElementById('cookie-banner');
+            banner.classList.add('cookie--visible');
+            if (withSettings) window.cookieShowSettings();
+        }
+
+        function hideBanner() {
+            var banner = document.getElementById('cookie-banner');
+            banner.classList.remove('cookie--visible');
+        }
+
+        function loadTrackers(analytics, marketing) {
+            // Consent mode signaly sa aktualizuju pri kazdej volbe (grant aj revoke)
+            updateGoogleConsent(analytics, marketing);
+
+            // Google Analytics 4 + Google Ads: nacitat ak je udeleny aspon jeden suhlas.
+            // Pri analytics-only bezi GA4 naplno a Ads cookieless; pri marketing-only
+            // bezia Ads konverzie naplno a GA4 cookieless (podla consent mode vyssie).
+            if ({{ 'true' if (ga4_id or google_ads_id) else 'false' }} && (analytics || marketing) && !document.querySelector('script[src*="googletagmanager"]')) {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id={{ ga4_id or google_ads_id }}';
+                document.head.appendChild(s);
+                window.gtag('js', new Date());
+                {% if ga4_id %}window.gtag('config', '{{ ga4_id }}');{% endif %}
+                {% if google_ads_id %}window.gtag('config', '{{ google_ads_id }}');{% endif %}
+            }
+
+            // Meta Pixel (marketingove)
+            if ({{ 'true' if meta_pixel_id else 'false' }} && marketing && typeof fbq === 'undefined') {
+                !function(f,b,e,v,n,t,s)
+                {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t,s)}(window, document,'script',
+                'https://connect.facebook.net/en_US/fbevents.js');
+                fbq('consent', 'grant');
+                fbq('init', '{{ meta_pixel_id }}');
+                fbq('track', 'PageView');
+            } else if (typeof fbq === 'function') {
+                // Pixel uz bezi z predoslej volby: grant/revoke podla aktualneho suhlasu
+                fbq('consent', marketing ? 'grant' : 'revoke');
+            }
+        }
+
+        // Odvolanie/zmena suhlasu (GDPR cl. 7 ods. 3): odkaz "Nastavenia cookies"
+        // v paticke vysle tuto udalost a banner sa znovu otvori s aktualnou volbou.
+        window.addEventListener('open-cookie-settings', function () {
+            var stored = readConsent();
+            document.getElementById('cookie-analytics').checked = !!(stored && stored.analytics);
+            document.getElementById('cookie-marketing').checked = !!(stored && stored.marketing);
+            showBanner(true);
+        });
+
+        var consent = readConsent();
+        if (consent) {
+            loadTrackers(consent.analytics, consent.marketing);
+        } else {
+            setTimeout(function () { showBanner(false); }, 600);
+        }
+    })();
+</script>

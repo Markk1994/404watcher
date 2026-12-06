@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.privacy_page.seo.title }}</title>
+    <meta name="description"
+        content="{{ t.privacy_page.seo.meta_description }}">
+    <link rel="canonical" href="{{ base_url }}{{ current_path }}" />
+    <link rel="alternate" hreflang="en" href="{{ base_url }}{{ get_lang_url(current_path, 'en') }}" />
+    <link rel="alternate" hreflang="cs" href="{{ base_url }}{{ get_lang_url(current_path, 'cs') }}" />
+    <link rel="alternate" hreflang="sk" href="{{ base_url }}{{ get_lang_url(current_path, 'sk') }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ base_url }}{{ get_lang_url(current_path, 'en') }}" />
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='/favicon.ico') }}?v=4">
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/favicon.png') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='/apple-touch-icon.png') }}?v=4">
+    <link rel="stylesheet" href="/static/css/tailwind.css?v=20260717b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #2563eb;
+            --navy: #0f172a;
+            --slate: #64748b;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: var(--slate);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-bg-motif {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 800px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .grid-pattern::after {
+            content: '';
+            position: absolute;
+            left: var(--mouse-x, -100px);
+            top: var(--mouse-y, -100px);
+            width: 50px;
+            height: 50px;
+            background: #e11d48;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body:hover .grid-pattern::after {
+            opacity: 1;
+        }
+
+        .studio-card {
+            background: #ffffff !important;
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #f1f5f9;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .hero-grad {
+            color: var(--navy) !important;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 769px) and (max-width: 1440px) {
+            .pt-36 { padding-top: 8rem !important; }
+        }
+    </style>
+</head>
+
+<body>
+    
+    
+    
+
+    
+
+                <!-- HEADER -->
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="hero-bg-motif">
+        <div class="grid-pattern"></div>
+    </div>
+
+    {% include 'navbar_dark.html' %}
+    
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 md:px-6 pt-36 md:pt-48 pb-20 relative z-10">
+        {% set prefix = '' if lang == 'en' else '/' + lang %}
+        <a href="{{ prefix }}/"
+            class="inline-flex items-center gap-2 text-[#2563eb] font-bold mb-10 hover:translate-x-[-4px] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg> {{ t.privacy_page.back_to_home }}
+        </a>
+
+        <h1 class="text-3xl md:text-6xl font-black mb-6 hero-grad leading-tight">{{ t.privacy_page.h1 }}</h1>
+        <p class="text-xs text-slate-900 mb-12 uppercase tracking-[0.2em] font-black">{{ t.privacy_page.last_updated }}</p>
+
+        <div class="space-y-8">
+            <div class="studio-card">
+                <h2 class="text-xl md:text-2xl font-black mb-6 text-slate-900 leading-tight">{{ t.privacy_page.h2_1 }}</h2>
+                <p class="leading-relaxed mb-6 text-slate-700 font-medium">{{ t.privacy_page.p1_1 }}</p>
+                <ul class="space-y-4 text-slate-700 font-medium">
+                    <li class="flex gap-3">
+                        <span class="text-[#2563eb] font-black">•</span>
+                        <span>{{ t.privacy_page.li1_1 | safe }}</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-[#2563eb] font-black">•</span>
+                        <span>{{ t.privacy_page.li1_2 | safe }}</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-[#2563eb] font-black">•</span>
+                        <span>{{ t.privacy_page.li1_3 | safe }}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="studio-card">
+                <h2 class="text-xl md:text-2xl font-black mb-6 text-slate-900 leading-tight">{{ t.privacy_page.h2_2 }}</h2>
+                <p class="leading-relaxed text-slate-600 font-medium">
+                    {{ t.privacy_page.p2_1 | safe }}
+                </p>
+            </div>
+
+            <div class="studio-card">
+                <h2 class="text-xl md:text-2xl font-black mb-6 text-slate-900 leading-tight">{{ t.privacy_page.h2_3 }}</h2>
+                <p class="leading-relaxed text-slate-600 font-medium">{{ t.privacy_page.p3_1 }}</p>
+            </div>
+
+            <div class="studio-card">
+                <h2 class="text-xl md:text-2xl font-black mb-6 text-slate-900 leading-tight">{{ t.privacy_page.h2_4 }}</h2>
+                <p class="leading-relaxed mb-6 text-slate-700 font-medium">{{ t.privacy_page.p4_1 }}</p>
+                <ul class="space-y-4 text-slate-700 font-medium mb-6">
+                    <li class="flex gap-3">
+                        <span class="text-[#2563eb] font-black">•</span>
+                        <span>{{ t.privacy_page.li4_1 | safe }}</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-[#2563eb] font-black">•</span>
+                        <span>{{ t.privacy_page.li4_2 | safe }}</span>
+                    </li>
+                </ul>
+                <p class="leading-relaxed mb-6 text-slate-700 font-medium">{{ t.privacy_page.p4_2 | safe }}</p>
+                <p class="leading-relaxed text-slate-600 font-medium">{{ t.privacy_page.p4_3 }}</p>
+            </div>
+
+            <div class="studio-card">
+                <h2 class="text-xl md:text-2xl font-black mb-6 text-slate-900 leading-tight">{{ t.privacy_page.h2_5 }}</h2>
+                <p class="leading-relaxed text-slate-600 font-medium">
+                    {{ t.privacy_page.p5_1 | safe }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer_studio.html' %}
+
+    <script>
+        // === GRID MOUSE FOLLOW EFFECT ===
+        document.addEventListener('mousemove', (e) => {
+            const motif = document.querySelector('.hero-bg-motif');
+            if (!motif) return;
+            const rect = motif.getBoundingClientRect();
+            const rawX = e.clientX - rect.left;
+            const rawY = e.clientY - rect.top;
+            const snapX = Math.floor(rawX / 50) * 50;
+            const snapY = Math.floor(rawY / 50) * 50;
+            motif.style.setProperty('--mouse-x', `${snapX}px`);
+            motif.style.setProperty('--mouse-y', `${snapY}px`);
+        });
+    </script>
+
+    {% include 'cookie_consent.html' %}
+</body>
+</html>

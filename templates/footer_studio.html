@@ -1,0 +1,69 @@
+<!-- ===== STUDIO FOOTER ===== -->
+<footer class="site-footer" style="background: #fff; border-top: 1px solid #f1f5f9; padding: 80px 24px 40px;">
+    <div class="footer-inner" style="max-width: 1200px; margin: 0 auto;">
+        <div class="footer-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-bottom: 60px;">
+            <div class="footer-brand" style="text-align: inherit;">
+                <div class="footer-logo-wrap" style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+                    <div style="width:36px;height:36px;border-radius:10px;background:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:12px;box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);">4W</div>
+                    <span style="font-weight:900;color:#0f172a;font-size:18px;letter-spacing:-0.02em;">404Watcher</span>
+                </div>
+                <p class="footer-desc" style="color: #64748b; font-size: 14px; line-height: 1.6; max-width: 300px;">{{ t.footer.brand_desc }}</p>
+            </div>
+            <div class="footer-col">
+                <h3 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #0f172a; margin-bottom: 24px;">{{ t.footer.company }}</h3>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <a href="{{ prefix }}/privacy" style="color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">{{ t.footer.privacy_policy }}</a>
+                    <a href="{{ prefix }}/terms" style="color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">{{ t.footer.terms_of_service }}</a>
+                    <a href="#" onclick="window.dispatchEvent(new Event('open-cookie-settings')); return false;" style="color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;">{{ t.cookie.settings_link }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top: 1px solid #f1f5f9; padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; font-weight: 500;">
+            <span>{{ t.footer.copyright }}</span>
+            <div style="display:flex; gap:24px;">
+                <span>{{ t.footer.read_only_api }}</span>
+                <span>{{ t.footer.gdpr_compliant }}</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    @media (max-width: 768px) {
+        /* Vsetky stlpce pod sebou v plnej sirke = linky presne v strede obrazovky */
+        .footer-grid {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+            justify-items: stretch;
+        }
+        .footer-brand {
+            text-align: center !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-logo-wrap {
+            justify-content: center !important;
+        }
+        .footer-desc {
+            max-width: 100% !important;
+            text-align: center !important;
+            margin: 0 auto !important;
+        }
+        .footer-col {
+            text-align: center;
+        }
+        .footer-col div {
+            align-items: center !important;
+            justify-content: center;
+        }
+        .footer-bottom { 
+            flex-direction: column; 
+            gap: 16px; 
+            text-align: center; 
+        }
+        .footer-bottom div {
+            justify-content: center;
+        }
+    }
+</style>

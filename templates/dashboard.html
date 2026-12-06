@@ -1,0 +1,1251 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | 404Watcher{% endblock %}
+
+
+
+{% block content %}
+
+<div class="space-y-2 max-w-full overflow-x-hidden">
+    <style>
+        /* Tooltip styles */
+        .info-tip {
+            position: relative;
+            cursor: help; transition: all .2s;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 14px; height: 14px;
+            vertical-align: middle;
+            margin-left: 4px;
+            z-index: 20;
+        }
+        .info-tip svg { width: 100%; height: 100%; display: block; opacity: 0.6; transition: all 0.2s; }
+        .info-tip:hover svg { opacity: 1; transform: scale(1.1); }
+        .info-tip::after {
+            content: attr(data-tooltip);
+            position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-6px);
+            background: #1f2937; color: #f9fafb; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);
+            font-size: 10px; width: max-content; max-width: 200px; white-space: normal; text-align: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 500; z-index: 50; line-height: 1.4; text-transform: none; letter-spacing: normal;
+        }
+        .info-tip:hover::after { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+
+        @media (max-width: 639px) {
+            .stat-value {
+                font-size: 1.25rem !important;
+            }
+            .stat-sub {
+                font-size: 0.7rem !important;
+            }
+        }
+    </style>
+
+    <!-- Header Section -->
+    <div class="space-y-4">
+        <div class="bg-white w-full max-w-none p-5 sm:p-6 rounded-xl border border-slate-200 shadow-sm relative transition-all hover:shadow-md overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"></div>
+            <div class="flex flex-row items-center justify-between sm:justify-start gap-3 min-w-0">
+                <h2 class="text-xl font-bold leading-6 text-slate-900 sm:truncate sm:text-2xl sm:tracking-tight mb-0 uppercase shrink-0">
+                    {{ t.dashboard.header.title }}
+                </h2>
+                
+                <div class="flex items-center gap-2 min-w-0">
+                </div>
+            </div>
+            <p class="text-slate-500 text-xs sm:text-sm mt-3">{{ t.dashboard.header.welcome|safe }}
+            </p>
+        </div>
+
+
+
+        <!-- Global Status Card Section -->
+        <div id="global-status-container" class="w-full">
+            {% if stats.is_running %}
+            <div class="rounded-xl bg-white p-4 shadow-sm border border-blue-100 ring-1 ring-blue-50 animate-pulse">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-full p-2">
+                        <svg class="h-5 w-5 text-blue-600 animate-spin" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                    </div>
+                    <div class="ml-3 flex-1 min-w-0">
+                        <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wide">{{ t.dashboard.status.check_in_progress }}
+                        </h3>
+                        <p class="mt-1 text-xs text-slate-600">
+                            {{ t.dashboard.status.checking_campaigns.format(count=stats.active_count)|safe }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <script>
+                // Auto-refresh while running
+                setTimeout(() => window.location.reload(), 10000);
+            </script>
+            {% elif stats.issues %}
+            <div class="rounded-xl bg-white p-4 shadow-md relative transition-all hover:shadow-lg border border-red-100 ring-1 ring-red-50">
+                <div class="flex items-center mb-2">
+                    <div class="flex-shrink-0 bg-red-100 rounded-full p-2">
+                        <svg class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                    </div>
+                    <div class="ml-3 flex-1 min-w-0">
+                        <h3 class="text-sm font-bold text-red-900 uppercase tracking-wide">{{ t.dashboard.status.issues_found }}
+                        </h3>
+                        <p class="mt-1 text-xs text-slate-600">
+                            {{ t.dashboard.status.last_bulk_scanned.format(count=stats.accounts_count, issues=stats.issues|length)|safe }}
+                            <br>
+                            <span class="text-[10px] text-slate-400 font-medium">{%
+                                    if stats.last_check_time %}{{ t.dashboard.status.checked.format(time='<span class="format-date-short">' + stats.last_check_time + '</span>')|safe }}{% else %}{{ t.dashboard.status.never }}{% endif
+                                    %}</span>
+                        </p>
+                        {# Button "Spustit hromadnu kontrolu" skryty (bol len na testovanie) - 2.7.2026
+                        <div class="mt-2">
+                            <button onclick="runCheckAll()"
+                                class="inline-flex items-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-red-700 transition-all active:scale-95">
+                                {{ t.dashboard.status.run_bulk_check }}
+                            </button>
+                        </div>
+                        #}
+                    </div>
+                </div>
+
+                <div class="w-full max-h-[175px] sm:max-h-[500px] overflow-y-auto overflow-x-hidden custom-scrollbar border-t border-red-100">
+                    <table class="w-full min-w-0 divide-y divide-red-50 text-[10px] sm:text-xs">
+                        <thead class="bg-red-50/50 sticky top-0 z-10 shadow-sm">
+                            <tr>
+                                <th
+                                    class="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold text-red-900 border-b border-red-100 backdrop-blur-md bg-red-100/90 uppercase tracking-wider text-[8px] sm:text-[10px] whitespace-nowrap sm:whitespace-normal">
+                                    {{ t.dashboard.accounts.table_ad_account }}</th>
+                                <th
+                                    class="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold text-red-900 border-b border-red-100 backdrop-blur-md bg-red-100/90 uppercase tracking-wider text-[8px] sm:text-[10px] whitespace-nowrap sm:whitespace-normal">
+                                    {{ t.dashboard.accounts.table_campaign }}</th>
+                                <th
+                                    class="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold text-red-900 border-b border-red-100 backdrop-blur-md bg-red-100/90 uppercase tracking-wider text-[8px] sm:text-[10px] whitespace-nowrap">
+                                    {{ t.dashboard.accounts.table_ad_id }}</th>
+                                <th
+                                    class="px-3 sm:px-4 py-2 sm:py-3 text-left font-bold text-red-900 border-b border-red-100 backdrop-blur-md bg-red-100/90 uppercase tracking-wider text-[8px] sm:text-[10px] whitespace-nowrap sm:whitespace-normal">
+                                    {{ t.dashboard.accounts.table_broken_link }}</th>
+                                <th
+                                    class="px-3 sm:px-4 py-2 sm:py-3 text-center font-bold text-red-900 border-b border-red-100 backdrop-blur-md bg-red-100/90 uppercase tracking-wider text-[8px] sm:text-[10px] whitespace-nowrap">
+                                    {{ t.dashboard.accounts.table_error_type }}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-red-50">
+                            {% for issue in stats.issues|default([]) %}
+                            <tr class="hover:bg-red-50/40 transition-colors text-slate-700">
+                                <td class="px-3 sm:px-4 py-2 sm:py-3 font-normal text-[9px] sm:text-[11px] whitespace-nowrap sm:whitespace-normal text-slate-700">{{ issue.account_name }}</td>
+                                <td class="px-3 sm:px-4 py-2 sm:py-3 font-normal text-[9px] sm:text-[11px] whitespace-nowrap sm:whitespace-normal text-slate-800">
+                                    {{ issue.campaign_name }}</td>
+                                <td class="px-3 sm:px-4 py-2 sm:py-3 font-mono text-slate-500 text-[8px] sm:text-[10px] whitespace-nowrap">{{
+                                    issue.ad_id }}</td>
+
+                                <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap sm:whitespace-normal sm:break-all">
+                                    <a href="{{ issue.url }}" target="_blank"
+                                        class="text-red-600 hover:text-red-800 underline font-medium transition-colors text-[8px] sm:text-[10px]">
+                                        {{ issue.url }}
+                                    </a>
+                                </td>
+                                <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-center">
+                                    <span
+                                        class="inline-flex items-center rounded-md bg-red-50 px-1.5 py-0.5 sm:px-2 sm:py-1 text-[8px] sm:text-xs font-bold text-red-700 ring-1 ring-inset ring-red-600/10">
+                                        {{ issue.error_code }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="rounded-xl bg-white p-6 shadow-md relative transition-all hover:shadow-lg border border-emerald-100 ring-1 ring-emerald-50">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-emerald-100 rounded-full p-3">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="ml-4 min-w-0 flex-1">
+                        <h3 class="text-sm sm:text-base font-bold text-emerald-600 uppercase tracking-wide leading-tight">
+                            {{ t.dashboard.status.all_good }}
+                        </h3>
+                        <p class="mt-1 text-sm text-slate-600">
+                            {{ t.dashboard.status.all_good_desc.format(count=stats.accounts_count)|safe }}
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-2 flex items-center">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ t.dashboard.status.latest_check }}
+                            <span id="global-last-check-time" class="font-medium ml-1 format-date-short">
+                                {% if stats.last_check_time %}
+                                {{ stats.last_check_time }}
+                                {% else %}
+                                {{ t.dashboard.status.never }}
+                                {% endif %}
+                            </span>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+        <!-- Monitored Accounts -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-md relative transition-all hover:shadow-lg p-5 sm:p-7 min-h-[120px] sm:min-h-[160px] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-[10px] text-right sm:text-xs font-extrabold text-gray-400 uppercase tracking-widest">{{ t.dashboard.stats.monitored }}</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-black text-slate-900"><span id="stat-active-count">{{ active_count }}</span><span class="text-base font-bold text-gray-400">/{{ tier_limit }}</span> <span class="text-xs font-bold text-gray-400">{{ t.dashboard.stats.accounts }}</span></p>
+        </div>
+        <!-- Last Check -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-md relative transition-all hover:shadow-lg p-5 sm:p-7 min-h-[120px] sm:min-h-[160px] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[10px] text-right sm:text-xs font-extrabold text-gray-400 uppercase tracking-widest">{{ t.dashboard.stats.last_check }}</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-black text-slate-900" id="stat-last-check"
+                data-raw="{% if stats.last_check_time %}{{ stats.last_check_time }}{% endif %}">
+                {% if stats.last_check_time %}
+                {{ stats.last_check_time }}
+                {% else %}
+                {{ t.dashboard.status.never }}
+                {% endif %}
+            </p>
+            <script>
+                (function() {
+                    var el = document.getElementById('stat-last-check');
+                    var raw = el.getAttribute('data-raw');
+                    if (raw) {
+                        var d = new Date(raw);
+                        if (!isNaN(d.getTime())) {
+                            el.textContent = d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear();
+                        }
+                    }
+                })();
+            </script>
+        </div>
+        <!-- Manual Checks -->
+        <div class="bg-white rounded-xl border border-indigo-200 shadow-md relative transition-all hover:shadow-lg p-5 sm:p-7 min-h-[120px] sm:min-h-[160px] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                <span class="text-[10px] text-right sm:text-xs font-extrabold text-gray-400 uppercase tracking-widest">{{ t.dashboard.stats.manual_checks }}</span>
+            </div>
+            {% set stat_remaining = manual_check_limit - user.manual_checks_today|default(0) %}
+            {% if stat_remaining < 0 %}{% set stat_remaining = 0 %}{% endif %}
+            <p class="text-xl sm:text-2xl font-black text-indigo-600" id="stat-manual-checks">{{ stat_remaining }}<span class="text-base font-bold text-indigo-400">/{{ manual_check_limit }}</span> <span class="text-xs font-bold text-indigo-400">{{ t.dashboard.stats.left }}</span></p>
+        </div>
+        <!-- Alerts -->
+        <div class="bg-white rounded-xl border border-red-200 shadow-md relative transition-all hover:shadow-lg p-5 sm:p-7 min-h-[120px] sm:min-h-[160px] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.072 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+                <span class="text-[10px] text-right sm:text-xs font-extrabold text-gray-400 uppercase tracking-widest">{{ t.dashboard.stats.alerts }}</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-black {% if stats.issues|length > 0 %}text-red-500{% else %}text-slate-900{% endif %}">{{ stats.issues|length }} <span class="text-xs font-bold {% if stats.issues|length > 0 %}text-red-400{% else %}text-slate-400{% endif %}">{{ t.dashboard.stats.broken_links }}</span></p>
+        </div>
+    </div>
+
+    <!-- Spacer to force gap -->
+    <div class="h-5 sm:h-10" aria-hidden="true"></div>
+
+    <!-- Tabs Navigation -->
+    <div class="mb-8 px-1 sm:px-0">
+        <nav class="flex flex-row items-center bg-white border border-slate-200 rounded-full p-1 shadow-sm w-full sm:w-fit gap-1 overflow-x-auto no-scrollbar flex-nowrap" aria-label="Tabs">
+            <button onclick="switchTab('accounts')" id="tab-btn-accounts"
+                class="flex-1 sm:flex-none flex items-center justify-center bg-indigo-600 text-white shadow-md px-2 py-2 xs:px-4 sm:px-8 sm:py-2.5 rounded-full transition-all duration-200 text-[10px] xs:text-xs sm:text-sm font-bold whitespace-nowrap">
+                {{ t.dashboard.tabs.accounts }}
+            </button>
+            <button onclick="switchTab('settings')" id="tab-btn-settings"
+                class="flex-1 sm:flex-none flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-700 px-2 py-2 xs:px-4 sm:px-8 sm:py-2.5 rounded-full transition-all duration-200 text-[10px] xs:text-xs sm:text-sm font-bold whitespace-nowrap">
+                {{ t.dashboard.tabs.notifications }}
+            </button>
+            <button onclick="switchTab('account')" id="tab-btn-account"
+                class="flex-1 sm:flex-none flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-700 px-2 py-2 xs:px-4 sm:px-8 sm:py-2.5 rounded-full transition-all duration-200 text-[10px] xs:text-xs sm:text-sm font-bold whitespace-nowrap">
+                {{ t.dashboard.tabs.account }}
+            </button>
+        </nav>
+    </div>
+
+    <!-- Accounts Content -->
+    <div id="section-accounts" class="space-y-6 w-full">
+        <!-- Actions Bar -->
+        <div class="mb-4">
+            <div class="bg-white w-full max-w-none p-5 rounded-xl border border-slate-200 shadow-md relative transition-all hover:shadow-lg">
+                <div class="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"></div>
+                <h3 class="text-sm sm:text-lg font-bold leading-6 text-slate-900 mb-4 flex items-center gap-2 min-w-0 max-w-full">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="truncate flex-1 min-w-0 border-transparent overflow-hidden">{{ t.dashboard.accounts.management }}</span>
+                </h3>
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <!-- Search Input -->
+                    <div class="relative w-full md:w-80">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+                        </div>
+                        <input type="text" id="account-search" onkeyup="filterAccounts(event)" placeholder="{{ t.dashboard.accounts.search_client }}"
+                            class="block w-full h-8 sm:h-10 rounded-lg border border-slate-200 bg-slate-50 py-1.5 sm:py-2 pl-9 pr-3 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 focus:bg-white text-xs sm:text-sm sm:leading-6 transition-all shadow-inner">
+                    </div>
+
+            <!-- Action Buttons -->
+                <div class="grid grid-cols-2 gap-2 w-full md:flex md:flex-wrap md:w-auto items-center">
+            <!-- Sync Button -->
+            <button onclick="syncAccounts()" id="sync-btn"
+                class="group relative z-10 hover:z-50 w-full justify-center md:w-auto inline-flex items-center whitespace-normal sm:whitespace-nowrap rounded-lg bg-white border-2 border-slate-300 px-1 py-1 sm:px-3 sm:py-2 text-[9px] xs:text-[10px] sm:text-xs font-bold text-slate-700 hover:bg-slate-100 hover:border-slate-400 transition-colors shadow-sm">
+                <svg class="-ml-0.5 mr-1 h-3 w-3 sm:h-3.5 sm:w-3.5 text-slate-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 001.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0v2.433l-.31-.31a7 7 0 00-11.712 3.138.75.75 0 001.449.39 5.5 5.5 0 019.201-2.466l.312.312h-2.433a.75.75 0 000 1.5h4.242z"
+                        clip-rule="evenodd" />
+                </svg>
+                {{ t.dashboard.accounts.load_ad_accounts }}
+                <div class="flex items-center ml-1 z-20">
+                    <svg class="w-5 h-5 text-indigo-400 hover:text-indigo-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                    </svg>
+                    <div class="absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 w-[260px] max-w-[calc(100vw-2rem)] p-2.5 bg-slate-800 text-white text-[11px] font-normal leading-relaxed rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center" style="white-space: normal;">
+                        {{ t.dashboard.accounts.load_ad_accounts_help }}
+                        <div class="absolute top-full left-4 sm:left-1/2 sm:-translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Bulk Actions -->
+                <button onclick="massToggle(true)" id="select-all-btn"
+                    class="group relative z-10 hover:z-50 w-full justify-center md:w-auto inline-flex items-center whitespace-normal sm:whitespace-nowrap rounded-lg bg-white border-2 border-indigo-300 px-2 py-1.5 sm:px-3 sm:py-2 text-[10px] sm:text-xs font-bold text-indigo-600 hover:bg-indigo-50 hover:border-indigo-400 transition-colors shadow-sm disabled:opacity-50">
+                    {{ t.dashboard.accounts.select_all }}
+                    <div class="flex items-center ml-1 z-20">
+                        <svg class="w-5 h-5 text-indigo-400 hover:text-indigo-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                        </svg>
+                        <div class="absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 w-48 sm:w-[280px] max-w-[calc(100vw-2rem)] p-2 sm:p-2.5 bg-slate-800 text-white text-[10px] sm:text-[11px] font-normal leading-relaxed rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center" style="white-space: normal;">
+                            {{ t.dashboard.accounts.select_all_help }}
+                            <div class="absolute top-full left-4 sm:left-1/2 sm:-translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
+                        </div>
+                    </div>
+                </button>
+                <button onclick="massToggle(false)" id="deselect-all-btn"
+                    class="group relative z-10 hover:z-50 w-full justify-center md:w-auto inline-flex items-center whitespace-normal sm:whitespace-nowrap rounded-lg bg-white border-2 border-slate-300 px-2 py-1.5 sm:px-3 sm:py-2 text-[10px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100 hover:border-slate-400 transition-colors shadow-sm disabled:opacity-50">
+                    {{ t.dashboard.accounts.deselect_all }}
+                    <div class="flex items-center ml-1 z-20">
+                        <svg class="w-5 h-5 text-slate-400 hover:text-slate-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                        </svg>
+                        <div class="absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 w-48 sm:w-[260px] max-w-[calc(100vw-2rem)] p-2 sm:p-2.5 bg-slate-800 text-white text-[10px] sm:text-[11px] font-normal leading-relaxed rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center" style="white-space: normal;">
+                            {{ t.dashboard.accounts.deselect_all_help }}
+                            <div class="absolute top-full left-4 sm:left-1/2 sm:-translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
+                        </div>
+                    </div>
+                </button>
+
+                {# Testovaci button "Spustit hromadnu kontrolu" (admin-only) skryty - 2.7.2026
+                {% if is_admin %}
+                <button onclick="runCheckAll('STATUS')"
+                    class="w-full justify-center md:w-auto inline-flex items-center whitespace-normal sm:whitespace-nowrap rounded-lg bg-indigo-600 px-2 py-1.5 sm:px-3 sm:py-2 text-[10px] sm:text-xs font-bold text-white hover:bg-indigo-500 transition-colors shadow-sm">
+                    {{ t.dashboard.status.run_bulk_check }}
+                </button>
+                {% endif %}
+                #}
+                </div>
+            </div>
+            </div>
+        </div>
+        <!-- Accounts List -->
+        <div class="bg-white w-full max-w-none rounded-xl border border-slate-200 shadow-md relative overflow-hidden transition-all hover:shadow-lg mt-6">
+            <ul role="list" class="divide-y divide-slate-100" id="accounts-list">
+                {% for account in accounts %}
+                <li class="px-2 py-3 sm:px-6 sm:py-4 hover:bg-slate-50 transition account-item" id="account-li-{{ account.id }}"
+                    data-name="{{ account.name|lower }}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2 min-w-0 flex-1">
+                            <span class="text-[10px] sm:text-xs font-bold text-slate-300 w-4 sm:w-5 shrink-0 pt-0.5 sm:pt-0">{{ loop.index }}.</span>
+                            <div class="flex flex-col min-w-0">
+                                <p class="truncate text-xs sm:text-sm font-bold text-slate-900">{{ account.name }}</p>
+                                <p class="text-[9px] sm:text-[10px] text-slate-400 font-mono">{{ account.account_id }}</p>
+
+                                <!-- History Toggle (Aligned Left) -->
+                                <button onclick="toggleHistory('{{ account.id }}')"
+                                    class="mt-1 text-[9px] sm:text-[10px] text-slate-400 hover:text-slate-600 flex items-center focus:outline-none w-fit">
+                                    <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-0.5 sm:mr-1 transition-transform" id="chevron-{{ account.id }}"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7">
+                                        </path>
+                                    </svg>
+                                    {{ t.dashboard.accounts.history }}
+                                </button>
+                                <!-- History Container -->
+                                <div id="history-{{ account.id }}" class="mt-2 text-xs hidden">
+                                    <!-- History items injected here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-3 sm:gap-4 shrink-0">
+                            <!-- Toggle Switch -->
+                            <div class="flex items-center justify-between w-full">
+                                <label
+                                    class="relative inline-flex items-center cursor-pointer rounded-lg transition-colors">
+                                    <input type="checkbox" value="" class="sr-only peer"
+                                        onchange="toggleAccount('{{ account.id }}', this.checked, this)" {% if account.is_active
+                                        %}checked{% endif %}>
+                                    <div
+                                        class="relative w-9 h-5 sm:w-11 sm:h-6 bg-red-100 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 sm:after:h-5 sm:after:w-5 after:transition-all peer-checked:bg-indigo-600">
+                                    </div>
+                                    <span class="ml-1 sm:ml-2 text-[10px] sm:text-[13px] font-medium text-gray-900">{{ t.dashboard.accounts.monitor }}</span>
+                                </label>
+                                <div class="group relative flex items-center z-20 ml-0.5">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400 hover:text-indigo-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                    </svg>
+                                    <div class="absolute right-full mr-2 top-1/2 -translate-y-1/2 w-40 sm:w-56 max-w-[45vw] sm:max-w-none p-2 sm:p-2.5 bg-slate-800 text-white text-[9px] sm:text-[10px] font-normal leading-4 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center">
+                                        {{ t.dashboard.accounts.monitor_help }}
+                                        <div class="absolute top-1/2 -right-1 -translate-y-1/2 border-4 border-transparent border-l-slate-800"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Check Now Button -->
+                            {% set daily_limit = manual_check_limit %}
+                            {% set checks_done = user.manual_checks_today|default(0) %}
+                            {% set remaining = daily_limit - checks_done %}
+                            {% if remaining < 0 %}{% set remaining=0 %}{% endif %} {% if has_valid_subscription %}
+                            <div class="flex items-center w-full">
+                                <div class="flex items-center justify-between w-full gap-1">
+                                    <button onclick="runCheck('{{ account.id }}')" id="manual-btn-{{ account.id }}"
+                                        class="manual-check-btn inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-indigo-600 hover:bg-indigo-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                                        {% if remaining <=0 %}disabled{% endif %}>
+                                        {{ t.dashboard.accounts.check_now }}
+                                    </button>
+                                    <div class="group relative flex items-center z-20">
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400 hover:text-indigo-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div class="absolute right-full mr-2 top-1/2 -translate-y-1/2 w-40 sm:w-56 p-2 sm:p-2.5 bg-slate-800 text-white text-[9px] sm:text-[10px] font-normal leading-4 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center">
+                                            {{ t.dashboard.accounts.check_now_help }}
+                                            <div class="absolute top-1/2 -right-1 -translate-y-1/2 border-4 border-transparent border-l-slate-800"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="flex items-center w-full">
+                                <div class="flex items-center justify-between w-full gap-1">
+                                    <button
+                                        onclick="showNoSubPopup()"
+                                        class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-slate-400 hover:text-indigo-600 transition-colors whitespace-nowrap">
+                                        {{ t.dashboard.accounts.check_now_upgrade|safe }}
+                                    </button>
+                                    <div class="group relative flex items-center z-20">
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 hover:text-slate-600 cursor-help transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div class="absolute right-full mr-2 top-1/2 -translate-y-1/2 w-40 sm:w-56 p-2 sm:p-2.5 bg-slate-800 text-white text-[9px] sm:text-[10px] font-normal leading-4 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none text-center">
+                                            {{ t.dashboard.accounts.check_now_help }}
+                                            <div class="absolute top-1/2 -right-1 -translate-y-1/2 border-4 border-transparent border-l-slate-800"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+        </li>
+        {% else %}
+        <li class="px-4 py-8 text-center text-slate-500">
+            {{ t.dashboard.accounts.no_accounts|safe }}
+        </li>
+        {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Settings Content -->
+<div id="section-settings" class="hidden space-y-6 w-full">
+    <div class="bg-white w-full max-w-none p-5 rounded-xl border border-slate-200 shadow-md relative transition-all hover:shadow-lg mt-2 z-10">
+        <div class="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"></div>
+        <div class="sm:px-2">
+            <h3 class="text-lg font-bold leading-6 text-slate-900 mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                {{ t.dashboard.settings.email_title }}
+            </h3>
+            <div class="mt-2 text-sm text-slate-500">
+                <p>{{ t.dashboard.settings.email_desc }}</p>
+            </div>
+            <form class="mt-5 sm:flex sm:items-center" onsubmit="addEmail(event)">
+                <div class="w-full sm:max-w-md">
+                    <label for="email" class="sr-only">E-mail</label>
+                    <input type="email" name="email" id="email-input"
+                        class="block w-full rounded-md border-0 py-1.5 px-3 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                        placeholder="{{ t.dashboard.settings.placeholder }}" required>
+                </div>
+                <button type="submit"
+                    class="mt-3 inline-flex items-center justify-center rounded-md bg-indigo-600 px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:ml-3 sm:mt-0 sm:w-auto">
+                    {{ t.dashboard.settings.add }}
+                </button>
+            </form>
+
+            <div class="mt-6">
+                <ul role="list" class="divide-y divide-slate-100 border-t border-slate-100" id="emails-list">
+                    <!-- Zoznam mailov sa načíta cez JS -->
+                </ul>
+            </div>
+
+            <!-- Email Frequency Preference -->
+            <div class="mt-10 pt-8 border-t border-slate-100">
+                <h3 class="text-sm font-black text-indigo-600 uppercase tracking-widest mb-2">
+                    {{ t.dashboard.settings.email_pref_title }}
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">
+                    {{ t.dashboard.settings.email_pref_desc }}
+                </p>
+
+                <div class="space-y-4">
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition-all hover:bg-white hover:border-indigo-300 group">
+                        <input type="radio" name="email_pref" value="ALL" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" 
+                            {% if user.email_notification_preference == 'ALL' %}checked{% endif %}>
+                        <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">{{ t.dashboard.settings.email_pref_all }}</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition-all hover:bg-white hover:border-indigo-300 group">
+                        <input type="radio" name="email_pref" value="ONLY_ERRORS" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500"
+                            {% if user.email_notification_preference == 'ONLY_ERRORS' %}checked{% endif %}>
+                        <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">{{ t.dashboard.settings.email_pref_errors }}</span>
+                    </label>
+                </div>
+
+                <button onclick="saveEmailPreference()" class="mt-6 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-2.5 text-xs font-black uppercase tracking-widest text-white shadow-sm hover:bg-indigo-500 transition-all active:scale-95">
+                    {{ t.dashboard.settings.email_pref_save }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Account Content -->
+    <div id="section-account" class="hidden space-y-6 w-full mt-2">
+    <div class="bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-md relative transition-all hover:shadow-lg overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"></div>
+        
+        <div class="flex items-center gap-4 mb-8">
+            <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 border-2 border-white shadow-sm">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-xl font-black text-slate-900">{{ user.full_name }}</h3>
+                <p class="text-sm text-slate-500">{{ user.email or t.dashboard.account.fb_user }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">{{ t.dashboard.account.member_since }}</p>
+                <p class="text-sm font-bold text-slate-900">{{ user.created_at.strftime('%d.%m.%Y') }}</p>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-slate-100">
+            <h4 class="text-sm font-black text-rose-600 uppercase tracking-[0.2em] mb-4">{{ t.dashboard.account.danger_zone }}</h4>
+            <div class="bg-rose-50 border border-rose-100 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="max-w-md">
+                    <h5 class="text-sm font-bold text-rose-900 mb-1">{{ t.dashboard.account.delete_title }}</h5>
+                    <p class="text-xs text-rose-700 leading-relaxed">
+                        {{ t.dashboard.account.delete_desc }}
+                    </p>
+                </div>
+                <button onclick="openDeleteAccountModal()" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white px-6 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm transition-all active:scale-95">
+                    {{ t.dashboard.account.delete_btn }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Toast Notification -->
+<div id="custom-toast"
+    class="hidden fixed bottom-4 right-4 z-[120] bg-white rounded-lg p-4 shadow-lg border border-slate-100 flex items-start w-full max-w-[calc(100vw-2rem)] sm:w-80 transition-all duration-300 transform translate-y-0">
+    <div id="toast-icon-container" class="shrink-0 rounded-full p-2 bg-indigo-50 text-indigo-500"></div>
+    <div class="ml-3 flex-1">
+        <p id="toast-title" class="text-sm font-bold text-slate-900"></p>
+        <p id="toast-message" class="mt-1 text-xs text-slate-500"></p>
+    </div>
+    <button onclick="hideToast()" class="ml-4 text-slate-400 hover:text-slate-600">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+    </button>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading" class="hidden fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center z-50">
+    <div class="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
+</div>
+
+
+
+<!-- Delete Account Modal -->
+<div id="delete-account-modal" class="hidden fixed inset-0 z-[120] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="closeDeleteAccountModal()"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-2xl px-4 pt-5 pb-4 text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6 border border-slate-200">
+            <div class="sm:flex sm:items-start">
+                <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 sm:mx-0 sm:h-10 sm:w-10">
+                    <svg class="h-6 w-6 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </div>
+                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                    <h3 class="text-xl leading-6 font-black text-slate-900" id="modal-title">{{ t.dashboard.modals.delete_title }}</h3>
+                    <div class="mt-4 space-y-4">
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            {{ t.dashboard.modals.delete_desc.format(name=user.full_name)|safe }}
+                        </p>
+                        
+                        <div class="bg-rose-50 rounded-xl p-4 border border-rose-100">
+                            <ul class="text-[11px] text-rose-800 space-y-2 list-disc list-inside font-medium">
+                                <li>{{ t.dashboard.modals.delete_li1 }}</li>
+                                <li>{{ t.dashboard.modals.delete_li2 }}</li>
+                                <li>{{ t.dashboard.modals.delete_li3 }}</li>
+                            </ul>
+                        </div>
+
+
+                        <p class="text-xs text-slate-400 italic">
+                            {{ t.dashboard.modals.delete_sure }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 sm:flex sm:flex-row-reverse gap-3">
+                <button type="button" onclick="confirmDeleteAccount()" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-4 py-3 bg-rose-600 text-sm font-black text-white hover:bg-rose-700 focus:outline-none transition-all active:scale-95 uppercase tracking-widest sm:w-auto">
+                    {{ t.dashboard.modals.delete_confirm }}
+                </button>
+                <button type="button" onclick="closeDeleteAccountModal()" class="mt-3 w-full inline-flex justify-center rounded-xl border border-slate-200 shadow-sm px-4 py-3 bg-white text-sm font-bold text-slate-700 hover:bg-slate-50 focus:outline-none transition-all sm:mt-0 sm:w-auto">
+                    {{ t.dashboard.modals.delete_cancel }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const userId = parseInt("{{ user.id }}");
+    const activePolls = {};
+
+    /**
+     * Formats ISO date string to browser local time & format
+     */
+    function formatLocalTime(isoString) {
+        if (!isoString || isoString === "None" || isoString === "Zatiaľ žiadna" || isoString === "Never") return "{{ t.dashboard.js.never }}";
+        try {
+            let normalized = isoString.trim();
+            // Handle space instead of T
+            if (!normalized.includes('T') && normalized.includes(' ')) {
+                normalized = normalized.replace(' ', 'T');
+            }
+            // Ensure UTC if no offset specified (server sends UTC)
+            if (!normalized.endsWith('Z') && !normalized.includes('+')) {
+                normalized += 'Z';
+            }
+
+            const date = new Date(normalized);
+            if (isNaN(date.getTime())) return isoString;
+
+            const locale = navigator.language || 'sk-SK';
+            return date.toLocaleString(locale, {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+        } catch (e) {
+            console.error("Time format error:", e);
+            return isoString;
+        }
+    }
+
+    // --- Custom Notifications ---
+    function showToast(title, message, type = 'info') {
+        const toast = document.getElementById('custom-toast');
+        const titleEl = document.getElementById('toast-title');
+        const msgEl = document.getElementById('toast-message');
+        const iconCont = document.getElementById('toast-icon-container');
+
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+
+        // Reset classes
+        iconCont.className = 'shrink-0 rounded-full p-2';
+        let iconHtml = '';
+
+        if (type === 'success') {
+            iconCont.classList.add('bg-emerald-50', 'text-emerald-500');
+            iconHtml = '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+        } else if (type === 'error') {
+            iconCont.classList.add('bg-red-50', 'text-red-500');
+            iconHtml = '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+        } else if (type === 'warning') {
+            iconCont.classList.add('bg-amber-50', 'text-amber-500');
+            iconHtml = '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>';
+        } else {
+            iconCont.classList.add('bg-rose-50', 'text-rose-500');
+            iconHtml = '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        }
+
+        iconCont.innerHTML = iconHtml;
+        toast.classList.remove('hidden');
+
+        // Auto hide after 5s
+        if (window.toastTimeout) clearTimeout(window.toastTimeout);
+        window.toastTimeout = setTimeout(hideToast, 5000);
+    }
+
+    function hideToast() {
+        document.getElementById('custom-toast').classList.add('hidden');
+    }
+
+    /**
+     * Updates all manual check UI elements (counters & buttons)
+     */
+    function updateManualCounters(checksToday, tier) {
+        const tierLimits = {{ manual_limits | tojson }};
+        const dailyLimit = tierLimits[tier] || 0;
+        const remaining = Math.max(0, dailyLimit - checksToday);
+
+        // Update all account-level counter labels
+        document.querySelectorAll('.manual-count-display').forEach(el => {
+            el.innerText = `${remaining}/${dailyLimit} left`;
+            if (remaining === 0) {
+                el.classList.add('text-red-500', 'font-bold');
+                el.classList.remove('text-slate-400');
+            } else {
+                el.classList.remove('text-red-500', 'font-bold');
+                el.classList.add('text-slate-400');
+            }
+        });
+
+        // Update all manual check buttons state
+        document.querySelectorAll('.manual-check-btn').forEach(btn => {
+            btn.disabled = (remaining <= 0);
+        });
+
+        // Update stat box manual checks
+        const statManualEl = document.getElementById('stat-manual-checks');
+        if (statManualEl) {
+            statManualEl.innerHTML = `${remaining}<span class="text-base font-bold text-indigo-400">/${dailyLimit}</span> <span class="text-xs font-bold text-indigo-400">left</span>`;
+        }
+    }
+
+    // --- Tab Management ---
+    function switchTab(tab) {
+        const btns = {
+            'accounts': document.getElementById('tab-btn-accounts'),
+            'settings': document.getElementById('tab-btn-settings'),
+            'account': document.getElementById('tab-btn-account')
+        };
+        const secs = {
+            'accounts': document.getElementById('section-accounts'),
+            'settings': document.getElementById('section-settings'),
+            'account': document.getElementById('section-account')
+        };
+
+        const activeClasses = ['bg-indigo-600', 'text-white', 'shadow-md'];
+        const inactiveClasses = ['text-slate-500', 'hover:bg-slate-100', 'hover:text-slate-700'];
+
+        Object.keys(btns).forEach(k => {
+            if (btns[k]) {
+                btns[k].classList.remove(...activeClasses);
+                btns[k].classList.add(...inactiveClasses);
+            }
+            if (secs[k]) secs[k].classList.add('hidden');
+        });
+
+        if (btns[tab]) {
+            btns[tab].classList.remove(...inactiveClasses);
+            btns[tab].classList.add(...activeClasses);
+            secs[tab].classList.remove('hidden');
+            if (tab === 'settings') loadEmails();
+        }
+    }
+
+    // --- Account Deletion ---
+    function openDeleteAccountModal() {
+        document.getElementById('delete-account-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteAccountModal() {
+        document.getElementById('delete-account-modal').classList.add('hidden');
+    }
+
+    async function confirmDeleteAccount() {
+        showLoading(true);
+        try {
+            const res = await fetch('/auth/me', {
+                method: 'DELETE',
+            });
+            const data = await res.json();
+            if (res.ok) {
+                // Account deleted, redirect to home
+                window.location.href = '/?account_deleted=true';
+            } else {
+                showToast('{{ t.dashboard.js.error }}', data.detail || '{{ t.dashboard.js.del_failed }}', 'error');
+                showLoading(false);
+            }
+        } catch (e) {
+            console.error(e);
+            showToast('{{ t.dashboard.js.error }}', '{{ t.dashboard.js.conn_failed }}', 'error');
+            showLoading(false);
+        }
+    }
+
+    function showLoading(show) {
+        const loader = document.getElementById('loading');
+        if (show) loader.classList.remove('hidden');
+        else loader.classList.add('hidden');
+    }
+
+    // --- Email Notifications ---
+    async function loadEmails() {
+        const list = document.getElementById('emails-list');
+        if (!list) return;
+        try {
+            const res = await fetch('/ads/settings/emails');
+            const emails = await res.json();
+            list.innerHTML = emails.map(e => `
+                <li class="flex items-center justify-between py-4 px-4">
+                    <span class="text-sm text-slate-700 font-medium">${e.email}</span>
+                    <button onclick="deleteEmail(${e.id})" class="text-xs text-red-600 hover:text-red-800 font-bold">{{ t.dashboard.js.remove }}</button>
+                </li>
+            `).join('') || '<li class="py-4 text-center text-slate-400 text-sm italic">{{ t.dashboard.js.no_emails }}</li>';
+        } catch (err) { console.error(err); }
+    }
+
+    async function addEmail(e) {
+        e.preventDefault();
+        const input = document.getElementById('email-input');
+        const email = input.value;
+        try {
+            const res = await fetch('/ads/settings/emails', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            if (res.ok) { input.value = ''; loadEmails(); }
+            else { const d = await res.json(); alert(d.detail || "{{ t.dashboard.js.err_add_email }}"); }
+        } catch (err) { console.error(err); }
+    }
+
+    async function deleteEmail(emailId) {
+        if (!confirm("{{ t.dashboard.js.sure }}")) return;
+        try {
+            const res = await fetch(`/ads/settings/emails/${emailId}`, { method: 'DELETE' });
+            if (res.ok) loadEmails();
+        } catch (err) { console.error(err); }
+    }
+
+    async function saveEmailPreference() {
+        const checkedInput = document.querySelector('input[name="email_pref"]:checked');
+        if (!checkedInput) return;
+        const pref = checkedInput.value;
+        showLoading(true);
+        try {
+            const res = await fetch('/api/user/email-preference', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ preference: pref })
+            });
+            if (res.ok) {
+                showToast('{{ t.dashboard.js.success }}', '{{ t.dashboard.settings.email_pref_success }}', 'success');
+            } else {
+                showToast('{{ t.dashboard.js.error }}', 'Failed to update preference', 'error');
+            }
+        } catch (err) {
+            console.error(err);
+            showToast('{{ t.dashboard.js.error }}', '{{ t.dashboard.js.conn_failed }}', 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // --- Ad Account Logic ---
+
+    function syncAccounts() {
+        showLoading(true);
+        fetch(`/ads/accounts?user_id=${userId}&force_sync=true`)
+            .then(res => { if (res.ok) window.location.reload(); else alert("{{ t.dashboard.js.sync_failed }}"); })
+            .catch(err => { console.error(err); showLoading(false); });
+    }
+
+    // Whether the current user has access (always true in the self-hosted edition).
+    const HAS_VALID_SUB = {{ 'true' if has_valid_subscription else 'false' }};
+
+    // Self-hosted edition: every signed-in user has full access, so the old
+    // access gate is a no-op kept for the existing call sites.
+    function hideNoSubPopup() {}
+    function showNoSubPopup() {}
+
+    function toggleAccount(accountId, isEnabled, checkbox) {
+        // Without access, monitoring never actually runs. Instead of
+        // silently flipping the switch, remind the user that protection is ongoing.
+        if (!HAS_VALID_SUB) {
+            if (checkbox) checkbox.checked = false;
+            showNoSubPopup();
+            return;
+        }
+        console.log(`[Toggle] Account ${accountId} to ${isEnabled}`);
+        fetch(`/ads/accounts/${accountId}/toggle?enable=${isEnabled}`, { method: 'POST' })
+            .then(async res => {
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.detail || 'Toggle failed.');
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data.status === "success") {
+                    const countEl = document.getElementById('stat-active-count');
+                    let current = parseInt(countEl.innerText) || 0;
+                    countEl.innerText = isEnabled ? current + 1 : current - 1;
+
+                    if (checkbox) {
+                        setTimeout(() => checkbox.checked = isEnabled, 0);
+                    }
+
+                    if (!window.isTogglingAll) {
+                        showToast("{{ t.dashboard.js.success }}", isEnabled ? "{{ t.dashboard.js.acc_enabled }}" : "{{ t.dashboard.js.acc_disabled }}", "success");
+                    }
+                }
+            })
+            .catch(err => {
+                if (checkbox) checkbox.checked = !isEnabled;
+                showToast("{{ t.dashboard.js.limit_reached }}", err.message, "error");
+            });
+    }
+
+    async function massToggle(enable) {
+        // Same access gate as the per-account toggle.
+        if (!HAS_VALID_SUB) {
+            showNoSubPopup();
+            return;
+        }
+        if (window.isTogglingAll) return;
+        window.isTogglingAll = true;
+
+        const selBtn = document.getElementById('select-all-btn');
+        const deselBtn = document.getElementById('deselect-all-btn');
+        selBtn.disabled = true;
+        deselBtn.disabled = true;
+
+        // Optimistic UI: Update Visuals Immediately (User feels "instant" speed)
+        const items = document.querySelectorAll('.account-item input[type="checkbox"]');
+        const accountIds = [];
+        const affectedCheckboxes = [];
+        let limitReached = false;
+        const limitStr = "{{ tier_limit }}";
+        const limit = parseInt(limitStr) || 1;
+        let activeCountEl = document.getElementById('stat-active-count');
+        let currentActive = parseInt(activeCountEl.innerText) || 0;
+
+        // 1. Calculate future state & update Checkboxes visually
+        for (let cb of items) {
+            if (cb.checked !== enable) {
+                // Check Limit if enabling
+                if (enable && currentActive >= limit) {
+                    limitReached = true;
+                    break;
+                }
+
+                const accountId = parseInt(cb.closest('li').id.replace('account-li-', ''));
+                if (!isNaN(accountId)) {
+                    accountIds.push(accountId);
+                    affectedCheckboxes.push(cb);
+
+                    // Optimistic update
+                    cb.checked = enable;
+                    if (enable) currentActive++; else currentActive--;
+                }
+            }
+        }
+
+        // Update Counter Visually
+        activeCountEl.innerText = currentActive;
+
+        if (accountIds.length === 0) {
+            // Fix: Re-enable buttons if nothing to do (don't leave them disabled)
+            window.isTogglingAll = false;
+            selBtn.disabled = false;
+            deselBtn.disabled = false;
+
+            // Reset text
+            if (enable) selBtn.innerText = originalText;
+            else deselBtn.innerText = originalText;
+
+            if (limitReached && enable) showToast("Limit Reached", `Cannot enable more accounts (Limit: ${limit}).`, "warning");
+            else showToast("Info", "No changes needed.", "info");
+            return;
+        }
+
+        // 2. Send Background Request
+        try {
+            const res = await fetch('/ads/accounts/bulk-toggle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ account_ids: accountIds, enable: enable })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                // Revert on explicit error
+                throw new Error(data.detail || "Bulk update failed");
+            }
+
+            // Sync with authoritative backend count (just to be sure)
+            if (data.active_count !== undefined) {
+                activeCountEl.innerText = data.active_count;
+            }
+
+            if (limitReached) {
+                showToast("Limit Reached", `Enabled some accounts, but stopped at limit (${limit}).`, "warning");
+            } else {
+                showToast("Success", data.message, "success");
+            }
+
+        } catch (e) {
+            console.error("Bulk toggle failed, reverting UI:", e);
+            // Revert changes on error
+            affectedCheckboxes.forEach(cb => {
+                cb.checked = !enable; // Flip back
+            });
+            // Re-sync rough count
+            let revertedCount = parseInt(activeCountEl.innerText) || 0;
+            // Simplified revert: just reload page or fetch sync
+            syncAccounts();
+            showToast("Error", e.message, "error");
+        } finally {
+            window.isTogglingAll = false;
+            selBtn.disabled = false;
+            deselBtn.disabled = false;
+        }
+    }
+
+    function filterAccounts(event) {
+        const filter = document.getElementById('account-search').value.toLowerCase();
+        const items = document.getElementsByClassName('account-item');
+        let firstVisible = null;
+        for (let i = 0; i < items.length; i++) {
+            const isVisible = items[i].getAttribute('data-name').toLowerCase().includes(filter);
+            items[i].classList.toggle('hidden', !isVisible);
+            if (isVisible && !firstVisible) firstVisible = items[i];
+        }
+        if (event && event.key === 'Enter' && firstVisible) {
+            firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    // --- Check Execution ---
+    window.runCheck = function (accountId) {
+        if (!confirm("Run manual check for this account?")) return;
+
+        // Visual feedback
+        const btn = document.getElementById(`manual-btn-${accountId}`);
+        const originalText = btn.innerText;
+        btn.disabled = true;
+        btn.innerText = "Triggering...";
+
+        fetch(`/ads/accounts/${accountId}/check`, { method: 'POST' })
+            .then(async (res) => {
+                btn.innerText = originalText;
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert("Error: " + (err.detail || "Request failed"));
+                    btn.disabled = false;
+                    return;
+                }
+                const data = await res.json();
+
+                // Real-time counter update
+                if (data.checks_today !== undefined) {
+                    updateManualCounters(data.checks_today, "{{ user.tier }}");
+                }
+
+                const container = document.getElementById(`history-${accountId}`);
+                if (container.classList.contains('hidden')) toggleHistory(accountId);
+                else loadHistory(accountId);
+            })
+            .catch(err => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                console.error("Fetch error:", err);
+                alert("Network error: " + err);
+            });
+    }
+
+    function runCheckAll(strategy = 'STATUS') {
+        // Recurring monitoring needs a plan; nudge non-subscribers instead of failing quietly.
+        if (!HAS_VALID_SUB) {
+            showNoSubPopup();
+            return;
+        }
+        const items = document.getElementsByClassName('account-item');
+        const ids = [];
+        const names = [];
+
+        for (let i = 0; i < items.length; i++) {
+            const checkbox = items[i].querySelector('input[type="checkbox"]');
+            if (checkbox && checkbox.checked) {
+                const accId = parseInt(items[i].id.replace('account-li-', ''));
+                if (!isNaN(accId)) {
+                    ids.push(accId);
+                    const pTag = items[i].querySelector('p');
+                    names.push(pTag ? pTag.innerText : "Unknown Account");
+                }
+            }
+        }
+
+        if (ids.length === 0) {
+            alert("No monitored accounts selected. Please enable 'Monitor' for at least one account.");
+            return;
+        }
+
+        const msg = `Run manual bulk check for ${ids.length} monitored accounts?`;
+
+        if (confirm(msg)) {
+            showLoading(true);
+            fetch('/ads/check-all', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ account_ids: ids, check_strategy: strategy })
+            })
+                .then(res => {
+                    if (res.ok) {
+                        alert("Bulk check started! Refreshing in 2s...");
+                        setTimeout(() => window.location.reload(), 2000);
+                    } else {
+                        alert("Bulk check failed.");
+                        showLoading(false);
+                    }
+                })
+                .catch(err => { alert("Network error"); showLoading(false); });
+        }
+    }
+
+    // --- History Loading ---
+    function toggleHistory(accountId) {
+        const container = document.getElementById(`history-${accountId}`);
+        const chevron = document.getElementById(`chevron-${accountId}`);
+        if (!container) return;
+        const isHidden = container.classList.toggle('hidden');
+        if (chevron) chevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+        if (!isHidden) loadHistory(accountId);
+    }
+
+    function loadHistory(accountId, autoRefresh = false) {
+        const container = document.getElementById(`history-${accountId}`);
+        if (!container || (container.classList.contains('hidden') && autoRefresh)) return;
+        if (!autoRefresh) container.innerHTML = '<p class="animate-pulse py-2 text-[10px] text-indigo-500">Loading history...</p>';
+
+        fetch(`/ads/accounts/${accountId}/reports`)
+            .then(res => res.json())
+            .then(reports => {
+                if (reports.length === 0) {
+                    container.innerHTML = "<p class='italic text-slate-400 py-1'>No history.</p>";
+                    return;
+                }
+
+                let html = '<table class="min-w-full text-[10px] mt-2 border-l-2 border-slate-100 pl-2"><tbody>';
+                let needsPoll = false;
+
+                reports.slice(0, 5).forEach((r, idx) => {
+                    if (r.status === "PENDING" || r.status === "RUNNING") (idx === 0) && (needsPoll = true);
+                    const reportLink = (r.status === 'ISSUES_FOUND' || r.status === 'COMPLETED')
+                        ? `<a href="/report/${r.id}" class="text-indigo-600 hover:text-indigo-800 ml-1 font-bold">View</a>`
+                        : '';
+
+                    const statusColor = r.status === 'ISSUES_FOUND' ? 'text-red-600' : (r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-blue-600');
+
+                    html += `<tr>
+                        <td class="py-1 text-slate-400 font-medium">${formatLocalTime(r.created_at)}</td>
+                        <td class="py-1 px-3 font-bold ${statusColor}">${r.status}</td>
+                        <td class="py-1 text-slate-600 truncate max-w-[150px]">${r.summary_text || '-'}</td>
+                        <td class="py-1 text-right">${reportLink}</td>
+                    </tr>`;
+                });
+                html += '</tbody></table>';
+                container.innerHTML = html;
+
+                // Auto-refresh logic for running checks
+                if (needsPoll && !activePolls[accountId]) {
+                    activePolls[accountId] = setInterval(() => loadHistory(accountId, true), 3000);
+                } else if (!needsPoll && activePolls[accountId]) {
+                    clearInterval(activePolls[accountId]);
+                    delete activePolls[accountId];
+                }
+            })
+            .catch(err => { console.error(err); });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Date formatting
+        document.querySelectorAll('.format-date').forEach(el => {
+            el.innerText = formatLocalTime(el.innerText);
+        });
+
+        // Short date formatting (DD. MM. YYYY)
+        document.querySelectorAll('.format-date-short').forEach(el => {
+            let text = el.innerText.trim();
+            if (!text || text === "None" || text === "None yet" || text === "Never") return;
+            try {
+                let normalized = text;
+                if (!normalized.includes('T') && normalized.includes(' ')) {
+                    normalized = normalized.replace(' ', 'T');
+                }
+                if (!normalized.endsWith('Z') && !normalized.includes('+')) {
+                    normalized += 'Z';
+                }
+                const date = new Date(normalized);
+                if (!isNaN(date.getTime())) {
+                    el.innerText = date.getDate() + '. ' + (date.getMonth() + 1) + '. ' + date.getFullYear();
+                }
+            } catch (e) { }
+        });
+
+        // Initialize counters safely
+        const manualChecks = parseInt("{{ user.manual_checks_today | default(0) }}", 10);
+        const userTier = "{{ user.tier }}";
+        updateManualCounters(manualChecks, userTier);
+    });
+</script>
+{% endblock %}

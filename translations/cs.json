@@ -1,0 +1,215 @@
+{
+  "footer": {
+    "brand_desc": "Unikátní automatizovaný nástroj, který každou hodinu kontroluje vaše URL adresy ve Facebook reklamách a upozorní vás ve chvíli, kdy cílová stránka přestane fungovat.",
+    "company": "Společnost",
+    "privacy_policy": "Ochrana soukromí",
+    "terms_of_service": "Obchodní podmínky",
+    "copyright": "© 2026 404Watcher. Všechna práva vyhrazena.",
+    "read_only_api": "API pouze pro čtení",
+    "gdpr_compliant": "V souladu s GDPR"
+  },
+  "cookie": {
+    "title": "Záleží nám na vašem soukromí",
+    "text": "Používáme soubory cookie ke zlepšení vašeho zážitku a analýze návštěvnosti. Kliknutím na tlačítko souhlasu povolíte používání všech souborů cookie.",
+    "privacy_link": "Zásady ochrany osobních údajů",
+    "accept_all": "Povolit a pokračovat",
+    "accept_all_short": "Povolit vše",
+    "manage": "Upravit",
+    "save_selected": "Povolit vybrané",
+    "reject_all": "Odmítnout vše",
+    "settings_link": "Nastavení cookies",
+    "always_active": "(vždy aktivní)",
+    "essential_title": "Nezbytné soubory cookie",
+    "essential_desc": "Tyto soubory cookie jsou nezbytné pro fungování webové stránky a nelze je vypnout. Obvykle se nastavují pouze jako reakce na vaše akce, jako je například nastavení preferencí ochrany soukromí, přihlášení nebo vyplňování formulářů. Bez nich by web nefungoval správně.",
+    "essential_desc_short": "Nezbytné pro fungování webu, nelze je vypnout.",
+    "analytics_title": "Analytické soubory cookie",
+    "analytics_desc": "Tyto soubory cookie nám umožňují počítat návštěvy a zdroje návštěvnosti, abychom mohli měřit a zlepšovat výkonnost naší stránky. Pomáhají nám vědět, které stránky jsou nejvíce a nejméně populární, a vidět, jak se návštěvníci pohybují po stránce. Veškeré informace, které tyto soubory cookie shromažďují, jsou agregované a anonymní.",
+    "analytics_desc_short": "Anonymní měření návštěvnosti a výkonu stránky.",
+    "marketing_title": "Marketingové soubory cookie",
+    "marketing_desc": "Tyto soubory cookie mohou být na naší stránce nastaveny prostřednictvím našich reklamních partnerů (např. Facebook). Mohou být použity těmito společnostmi k vytvoření profilu vašich zájmů a zobrazení relevantních reklam na jiných stránkách. Fungují na základě jedinečné identifikace vašeho prohlížeče a internetového zařízení.",
+    "marketing_desc_short": "Relevantní reklamy přes partnery (např. Facebook)."
+  },
+  "login_page": {
+    "seo": {
+      "title": "Přihlášení - 404Watcher",
+      "meta_description": "Přihlaste se a spravujte automatické kontroly cílových stránek reklam na Facebooku a reporty."
+    },
+    "badge": "Důvěřují nám agentury i freelanceři",
+    "h1": "Přihlaste se pro kontrolu<br>Facebook Ads URL.",
+    "subtitle": "Nejpokročilejší kontrola chyb 404 pro Facebook Ads na světě. Chraňte svůj rozpočet, automatizujte svou práci.",
+    "form_h2": "Přihlaste se k účtu",
+    "form_subtitle": "Bezpečný přístup přes Meta Facebook Login",
+    "fb_btn": "Pokračovat s Facebookem",
+    "trust_text": "Meta ověřená aplikace · Přístup pouze pro čtení",
+    "terms_pre": "Pokračováním souhlasíte s našimi",
+    "terms_link": "Obchodními podmínkami",
+    "terms_mid": "a",
+    "privacy_link": "Zásadami ochrany osobních údajů",
+    "error_server": "Při přihlašování k serveru došlo k chybě.",
+    "error_comm": "Chyba při komunikaci se serverem."
+  },
+  "error_page": {
+    "title": "Stránka nenalezena - 404Watcher",
+    "h2": "Stránka nenalezena",
+    "p1": "Jejda! Vypadá to, že se tahle stránka někam ztratila.",
+    "p2": "Paradoxně je to přesně to, před čím by vás náš nástroj měl chránit u vašich reklam.",
+    "go_home": "Zpět na hlavní stránku",
+    "contact_support": "Kontaktovat podporu"
+  },
+  "privacy_page": {
+    "seo": {
+      "title": "Zásady ochrany osobních údajů - 404Watcher",
+      "meta_description": "Zásady ochrany osobních údajů 404Watcher. Zjistěte, jak chráníme vaše data, jaké údaje shromažďujeme a jak využíváme cookies."
+    },
+    "back_to_home": "Zpět domů",
+    "h1": "Zásady ochrany osobních údajů",
+    "last_updated": "Naposledy aktualizováno: Červenec 2026",
+    "h2_1": "1. Jaké informace shromažďujeme",
+    "p1_1": "Věříme v minimalizaci dat. Sbíráme pouze absolutní minimum nutné k poskytování naší služby:",
+    "li1_1": "<strong class=\"text-slate-700\">Údaje o účtu:</strong> Vaše jméno, e-mailová adresa a Facebook User ID (prostřednictvím Facebook Login).",
+    "li1_2": "<strong class=\"text-slate-700\">Údaje z reklam:</strong> Přístup pouze pro čtení k vašim Meta reklamním účtům (reklamy, kreativy a odkazy) výhradně za účelem ověření jejich funkčnosti.",
+    "li1_3": "<strong class=\"text-slate-700\">Technická data:</strong> Nezbytné soubory cookies potřebné k udržení vaší bezpečné relace.",
+    "h2_2": "2. Jak využíváme vaše data",
+    "p2_1": "Vaše údaje používáme výhradně k:<br>a) Ověření vaší identity.<br>b) Skenování určených reklamních účtů na přítomnost nefunkčních odkazů.<br>c) Odesílání upozornění o zjištěných problémech.<br><strong class=\"text-slate-700\">Vaše údaje nikdy neprodáváme třetím stranám.</strong>",
+    "h2_3": "3. Bezpečnost dat",
+    "p3_1": "Vaše přístupové tokeny Meta jsou uloženy šifrovaně standardním šifrováním AES-128 (Fernet).",
+    "h2_4": "4. Cookies a analytika",
+    "p4_1": "Na naší webové stránce používáme následující typy souborů cookies:",
+    "li4_1": "<strong class=\"text-slate-700\">Nezbytné cookies:</strong> Jsou nezbytné pro ověření a udržení vaší bezpečné relace (např. <code class=\"text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono\">access_token</code>). Tyto nelze zakázat, protože jsou nutné pro fungování Služby.",
+    "li4_2": "<strong class=\"text-slate-700\">Analytické a reklamní cookies:</strong> Používame Google Analytics (GA4), Google Ads Conversion Tracking a Meta Pixel ke sledování interakcí návštěvníků s naším webem a k měření efektivity našich reklamních kampaní. Tyto cookies a sledovací pixely se <strong class=\"text-slate-900\">aktivují pouze tehdy, pokud kliknete na „Přijmout vše“</strong> v našem banneru s cookies. Pokud kliknete na „Odmítnout vše“, neuloží se žádné analytické ani reklamní cookies.",
+    "p4_2": "Vaše preference týkající se souborů cookies se ukládá lokálně ve vašem prohlížeči prostřednictvím <code class=\"text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono\">localStorage</code> po dobu nejvýše 12 měsíců, poté vás požádáme o souhlas znovu. Svou volbu můžete kdykoli změnit nebo odvolat kliknutím na „Nastavení cookies“ v patičce webu.",
+    "p4_3": "Nepoužíváme žádné remarketingové pixely ani sledovací skripty třetích stran kromě Google Analytics a Meta Pixel.",
+    "h2_5": "5. Kontaktujte nás",
+    "p5_1": "Máte-li jakékoli dotazy týkající se těchto Zásad ochrany osobních údajů, kontaktujte nás na adrese: <a href=\"mailto:{{SUPPORT_EMAIL}}\" class=\"text-[#f43f5e] hover:underline\">{{SUPPORT_EMAIL}}</a>."
+  },
+  "terms_page": {
+    "seo": {
+      "title": "Podmínky služby - 404Watcher",
+      "meta_description": "Podmínky používání této instance 404Watcher: co Služba dělá, limity používání a prohlášení."
+    },
+    "back_to_home": "Zpět domů",
+    "h1": "Podmínky služby",
+    "last_updated": "Naposledy aktualizováno: Únor 2026",
+    "h2_1": "1. Souhlas s podmínkami",
+    "p1_1": "Přístupem k 404Watcher (dále jen „Služba“) nebo jeho používáním souhlasíte s těmito Podmínkami služby. Pokud s těmito podmínkami nesouhlasíte, Službu prosím nepoužívejte. Provozovatel Služby: {{SERVICE_OPERATOR}}.",
+    "h2_2": "2. Popis Služby",
+    "p2_1": "404Watcher poskytuje automatické monitorování cílových adres URL (vstupních stránek), na které směřují vaše reklamy Meta (Facebook a Instagram). Služba se připojuje k Meta s přístupem pouze pro čtení, nikdy neupravuje, nepozastavuje, nevytváří ani nezveřejňuje reklamy a nemá přístup k vašim platbám ani fakturaci na Meta.",
+    "p2_2": "Kontroly běží automaticky každou hodinu. Při každé kontrole Služba načte přes Meta Graph API pouze cílové adresy vašich aktivních reklam a ověří, zda se načítají; reklamy nikdy nemění.",
+    "h2_5": "3. Vyloučení záruk",
+    "p5_1": "Služba je poskytována „tak, jak je“ a „jak je dostupná“. Nezaručujeme, že Služba bude nepřerušovaná nebo bez chyb. I když usilujeme o vysokou přesnost, neneseme odpovědnost za falešně pozitivní výsledky nebo nezjištěné nefunkční odkazy způsobené vnějšími faktory (např. blokování webu, přechodné problémy se sítí).",
+    "h2_6": "4. Omezení odpovědnosti",
+    "p6_1": "<strong class=\"text-slate-700\">V maximálním rozsahu povoleném zákonem nenese 404Watcher odpovědnost za žádné nepřímé, náhodné, zvláštní, následné nebo sankční škody, ani za ztrátu zisků či výnosů, ať už vzniklé přímo nebo nepřímo, nebo jakoukoli ztrátu dat, použití, dobrého jména nebo jiných nehmotných ztrát.</strong>",
+    "p6_2": "<strong class=\"text-slate-700\">Vyloučení přesnosti služby:</strong> 404Watcher je automatizovaný asistenční nástroj navržený k přesné identifikaci nefunkčních odkazů. Stejně jako antibakteriální přípravky zachytí 99 % bakterií, je náš nástroj navržen k zachycení drtivé většiny problémů. Nicméně kvůli složité povaze internetu může dojít k falešně pozitivním nebo falešně negativním výsledkům.",
+    "p6_3": "Služba je poskytována jako doplňkový nástroj na podporu vašeho pracovního postupu, ne jako garantovaná náhrada lidského dohledu. Zůstáváte výhradně odpovědní za své reklamní kampaně a jakýkoli rozpočet vynaložený na nefunkční odkazy, které by Služba mohla z technických důvodů minout.",
+    "h2_7": "5. Kontakt",
+    "p7_1_pre": "Máte-li jakékoli dotazy ohledně podpory, kontaktujte nás na adrese ",
+    "p7_1_mid": " nebo navštivte naši ",
+    "p7_1_link": "stránku Kontakt",
+    "p7_1_post": "."
+  },
+  "base": {
+    "logout": "Odhlásit",
+    "copyright": "© 2026 404Watcher App. Všechna práva vyhrazena."
+  },
+  "dashboard": {
+    "header": {
+      "title": "PŘEHLED",
+      "welcome": "Vítejte na panelu 404Watcher.<br>Níže naleznete souhrn nedávných kontrol."
+    },
+    "status": {
+      "check_in_progress": "Probíhá kontrola...",
+      "checking_campaigns": "Kontrolujeme vaše kampaně. Zbývající účty: <strong>{count}</strong>",
+      "issues_found": "Pozor! Nalezeny problémy",
+      "last_bulk_scanned": "Poslední <strong>hromadná</strong> kontrola zkontrolovala <strong>{count}</strong> reklamních účtů na Facebooku a našla <strong>{issues}</strong> nefunkčních odkazů.",
+      "checked": "Zkontrolováno: {time}",
+      "never": "Nikdy",
+      "run_bulk_check": "Spustit hromadnou kontrolu",
+      "all_good": "Všechny reklamní účty na Facebooku vypadají v pořádku",
+      "all_good_desc": "Poslední kontrola zkontrolovala <strong>{count}</strong> reklamních účtů a nenašla žádné nefunkční odkazy. Skvělá práce!",
+      "latest_check": "Poslední kontrola:"
+    },
+    "stats": {
+      "monitored": "Sledováno",
+      "accounts": "Účty",
+      "last_check": "Poslední kontrola",
+      "manual_checks": "Manuální kontroly",
+      "left": "zbývá",
+      "alerts": "Upozornění",
+      "broken_links": "Nefunkční odkazy"
+    },
+    "tabs": {
+      "accounts": "Facebook Ads účty",
+      "notifications": "Upozornění",
+      "account": "Účet"
+    },
+    "accounts": {
+      "management": "Správa monitorování reklamních účtů",
+      "search_client": "Hledat klienta...",
+      "load_ad_accounts": "Načíst rekl. účty",
+      "load_ad_accounts_help": "Načte nejnovější seznam reklamních účtů připojených k vašemu profilu na Facebooku.",
+      "select_all": "Vybrat vše",
+      "select_all_help": "Vybere všechny synchronizované reklamní účty ke sledování, až do limitu účtů této instance.",
+      "deselect_all": "Zrušit výběr všech",
+      "deselect_all_help": "Zruší výběr všech aktuálně vybraných reklamních účtů.",
+      "table_ad_account": "Reklamní účet",
+      "table_campaign": "Kampaň",
+      "table_ad_id": "ID reklamy",
+      "table_broken_link": "Nefunkční odkaz",
+      "table_error_type": "Typ chyby",
+      "history": "Historie",
+      "monitor": "Sledovat",
+      "monitor_help": "Povolit automatické hodinové kontroly pro tento účet.",
+      "check_now": "Zkontrolovat hned",
+      "check_now_upgrade": "Zkontrolovat",
+      "check_now_help": "Spustit okamžitou manuální kontrolu všech aktivních reklam v tomto účtu.",
+      "no_accounts": "Zatím jste nepřidali žádné účty. Klikněte na \"Načíst reklamní účty\" pro synchronizaci z Facebooku."
+    },
+    "settings": {
+      "email_title": "Nastavení e-mailových upozornení",
+      "email_desc": "Přidejte e-mailové adresy pro příjem upozornění na nefunkční odkazy.",
+      "add": "Přidat",
+      "placeholder": "priklad@email.cz",
+      "email_pref_title": "Frekvence e-mailových reportů",
+      "email_pref_desc": "Vyberte si, jak často chcete dostávat e-mailová upozornění o stavu vašich reklam.",
+      "email_pref_all": "Každý sken (dostanete potvrzení i při 0 chybách)",
+      "email_pref_errors": "Pouze při zjištění chyb (doporučeno)",
+      "email_pref_save": "Uložit nastavení",
+      "email_pref_success": "Nastavení bylo úspěšně uloženo."
+    },
+    "account": {
+      "fb_user": "Facebook Uživatel",
+      "active": "Aktivní",
+      "member_since": "Členem od",
+      "danger_zone": "Nebezpečná zóna",
+      "delete_title": "Smazat účet",
+      "delete_desc": "Trvale odstranit váš účet a veškerá související data, včetně historie monitorování a přehledů. Tuto akci nelze vrátit zpět.",
+      "delete_btn": "Smazat účet"
+    },
+    "modals": {
+      "delete_title": "Smazat váš účet?",
+      "delete_desc": "Tímto trvale odstraníte svůj profil <strong>{name}</strong> a všechna data spojená s vaším 404Watcher účtem.",
+      "delete_li1": "Veškerá historie monitorování bude vymazána",
+      "delete_li2": "E-mailová upozornění se okamžitě zastaví",
+      "delete_li3": "Váš přístup k platforme bude ukončen",
+      "delete_sure": "Jste si naprosto jisti, že chcete pokračovat?",
+      "delete_confirm": "Potvrdit smazání",
+      "delete_cancel": "Zrušit"
+    },
+    "js": {
+      "never": "Nikdy",
+      "success": "Úspěch",
+      "error": "Chyba",
+      "warning": "Varování",
+      "acc_enabled": "Účet povolen",
+      "acc_disabled": "Účet zakázán",
+      "limit_reached": "Dosažen limit",
+      "del_failed": "Účet se nepodařilo smazat",
+      "conn_failed": "Připojení selhalo",
+      "no_emails": "Nejsou nastaveny žádné e-maily.",
+      "remove": "Odebrat",
+      "err_add_email": "Chyba při přidávání e-mailu",
+      "sure": "Jste si jisti?",
+      "sync_failed": "Synchronizace selhala."
+    }
+  }
+}

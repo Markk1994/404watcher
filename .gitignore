@@ -1,0 +1,25 @@
+# Secrets — never commit
+.env
+ssh_keys/
+*.pem
+*.key
+
+# Databases
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp / generated
+*.tmp
+preview_mock*.html

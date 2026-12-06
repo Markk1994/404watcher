@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Report Details - AdsChecker{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Breadcrumb / Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div>
+            <a href="/dashboard" class="text-sm text-indigo-600 hover:text-indigo-500 mb-2 inline-block">&larr; Back to
+                Dashboard</a>
+            <h2 class="text-xl sm:text-2xl font-bold leading-7 text-slate-900">
+                Check Result
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Report ID: #{{ report.id }} | Date: {{ report.created_at }}</p>
+        </div>
+        <div>
+            <span
+                class="inline-flex items-center rounded-md bg-white px-2 py-1 text-[11px] sm:px-3 sm:py-2 sm:text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 w-fit">
+                Status: {{ report.status }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Issues Table -->
+    <div class="bg-white shadow sm:rounded-lg overflow-hidden">
+        {% if issues %}
+        <div class="px-4 py-5 sm:px-6 bg-red-50 border-b border-red-100">
+            <h3 class="text-sm sm:text-base font-semibold leading-6 text-red-800">Issues Found</h3>
+            <p class="mt-1 text-xs sm:text-sm text-red-600">These ads contain broken links (404/500).</p>
+        </div>
+        {% else %}
+        <div class="px-4 py-5 sm:px-6 bg-emerald-50 border-b border-emerald-100">
+            <h3 class="text-sm sm:text-base font-semibold leading-6 text-emerald-800">Check OK</h3>
+            <p class="mt-1 text-xs sm:text-sm text-emerald-600">No broken links were found.</p>
+        </div>
+        {% endif %}
+
+        <div class="overflow-x-auto pb-4">
+            <table class="min-w-[700px] md:min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th scope="col"
+                            class="px-3 sm:px-4 py-2 sm:py-3 text-left text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                            Campaign
+                        </th>
+                        <th scope="col"
+                            class="px-3 sm:px-4 py-2 sm:py-3 text-left text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                            Ad ID
+                        </th>
+                        <th scope="col"
+                            class="px-3 sm:px-4 py-2 sm:py-3 text-left text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                            Broken URL
+                        </th>
+                        <th scope="col"
+                            class="px-3 sm:px-4 py-2 sm:py-3 text-left text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                            Error
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    {% for issue in issues %}
+                    <tr class="hover:bg-red-50 transition">
+                        <td class="px-3 sm:px-4 py-2 sm:py-3 text-[9px] sm:text-[11px] font-medium text-slate-900 whitespace-nowrap">
+                            {{ issue.campaign_name }}
+                        </td>
+                        <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-[8px] sm:text-[10px] text-slate-500 font-mono">
+                            {{ issue.ad_id }}
+                        </td>
+                        <td class="px-3 sm:px-4 py-2 sm:py-3 text-[9px] sm:text-[11px] text-blue-600 whitespace-nowrap">
+                            <a href="{{ issue.url }}" target="_blank" class="hover:underline">{{ issue.url }}</a>
+                        </td>
+                        <td class="px-3 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-[9px] sm:text-[11px] font-bold text-red-600">
+                            {{ issue.error_code }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-10 text-center text-slate-500">
+                            No issues were found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+

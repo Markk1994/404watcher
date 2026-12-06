@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.error_page.title }}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='/favicon.ico') }}?v=4">
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/favicon.png') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='/apple-touch-icon.png') }}?v=4">
+    <link rel="stylesheet" href="/static/css/tailwind.css?v=20260717b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #2563eb;
+            --navy: #0f172a;
+            --slate: #64748b;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: var(--slate);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-bg-motif {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .grid-pattern::after {
+            content: '';
+            position: absolute;
+            left: var(--mouse-x, -100px);
+            top: var(--mouse-y, -100px);
+            width: 50px;
+            height: 50px;
+            background: #e11d48;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body:hover .grid-pattern::after {
+            opacity: 1;
+        }
+
+        @media (min-width: 769px) and (max-width: 1440px) {
+            .pt-32 { padding-top: 5rem !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-bg-motif">
+        <div class="grid-pattern"></div>
+    </div>
+
+    {% include 'navbar_dark.html' %}
+
+    <!-- Main Content -->
+    <div class="flex-grow flex items-center justify-center relative z-10 px-6 pt-32 pb-20 min-h-[70vh]">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center justify-center w-24 h-24 mb-8 bg-rose-50 rounded-3xl border-2 border-rose-100 shadow-xl relative group">
+                <div class="absolute inset-0 bg-rose-500/10 rounded-3xl blur-xl group-hover:bg-rose-500/20 transition-all"></div>
+                <svg class="w-10 h-10 text-[#e11d48] relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+            </div>
+            <h1 class="text-7xl md:text-9xl font-black mb-4 tracking-tighter text-[#0f172a] opacity-10">404</h1>
+            <h2 class="text-3xl md:text-4xl font-black mb-6 text-[#0f172a] mt-[-60px] relative z-20">{{ t.error_page.h2 }}</h2>
+            <p class="text-slate-500 mb-10 text-lg font-medium leading-relaxed">
+                {{ t.error_page.p1 }}
+                <br>{{ t.error_page.p2 }}
+            </p>
+            {% set prefix = '' if lang == 'en' else '/' + lang %}
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ prefix }}/"
+                    class="inline-flex justify-center items-center bg-[#0f172a] text-white px-10 py-4 rounded-xl font-bold hover:bg-slate-800 transition-all hover:translate-y-[-2px] shadow-lg shadow-slate-900/10 active:scale-95">
+                    {{ t.error_page.go_home }}
+                </a>
+                <a href="{{ prefix }}/contact"
+                    class="inline-flex justify-center items-center bg-white text-[#0f172a] border-2 border-slate-100 px-10 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all active:scale-95">
+                    {{ t.error_page.contact_support }}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer_studio.html' %}
+
+    <script>
+        // === GRID MOUSE FOLLOW EFFECT ===
+        document.addEventListener('mousemove', (e) => {
+            const motif = document.querySelector('.hero-bg-motif');
+            if (!motif) return;
+            const rect = motif.getBoundingClientRect();
+            const rawX = e.clientX - rect.left;
+            const rawY = e.clientY - rect.top;
+            const snapX = Math.floor(rawX / 50) * 50;
+            const snapY = Math.floor(rawY / 50) * 50;
+            motif.style.setProperty('--mouse-x', `${snapX}px`);
+            motif.style.setProperty('--mouse-y', `${snapY}px`);
+        });
+    </script>
+
+    {% include 'cookie_consent.html' %}
+</body>
+</html>

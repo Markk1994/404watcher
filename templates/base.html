@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- GA4 / Google Ads / Meta Pixel sa nacitavaju vyhradne cez cookie_consent.html podla udeleneho suhlasu -->
+    <title>{% block title %}404Watcher{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='/favicon.ico') }}?v=4">
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/favicon.png') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='/apple-touch-icon.png') }}?v=4">
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/static/css/tailwind.css?v=20260717b">
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Scrollbar for the Issues Table */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+            border: 2px solid #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Styling the scrollbar for Firefox */
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+
+        /* Custom Notification Styles */
+        .custom-alert {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Ensure body doesn't overflow horizontally */
+        body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 w-full relative z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 w-full">
+                <div class="flex">
+                    <a href="/" onclick="window.location.assign('/'); return false;"
+                        style="cursor: pointer !important; z-index: 9999 !important;"
+                        aria-label="404Watcher - Facebook Ads Checker and Link Monitor"
+                        class="shrink-0 flex items-center gap-3 hover:opacity-80 transition-opacity relative z-[100] cursor-pointer">
+                        <div
+                            class="w-10 h-10 bg-[#2563eb] rounded-xl flex items-center justify-center font-black text-white text-sm shadow-[0_0_20px_rgba(37,99,235,0.3)]">
+                            4W
+                        </div>
+                        <span
+                            class="text-[10px] xs:text-sm sm:text-base md:text-xl font-black bg-gradient-to-r from-slate-900 to-indigo-900 text-transparent bg-clip-text tracking-tighter uppercase whitespace-nowrap">
+                            404Watcher
+                        </span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    {% if user %}
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex flex-col items-end min-w-0">
+                            <span class="text-[11px] sm:text-sm font-bold text-slate-800 truncate max-w-[80px] xs:max-w-[120px] sm:max-w-none">{{ user.full_name }}</span>
+                            <a href="/logout"
+                                class="text-[9px] sm:text-[10px] font-bold text-slate-400 hover:text-red-500 mt-0.5 transition-colors">{{ t.base.logout }}</a>
+                        </div>
+                        
+                        <!-- Language Switcher (Light Theme) -->
+                        <div class="relative group ml-2 sm:ml-4 z-[100]">
+                            <button type="button"
+                                class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 transition-all shadow-sm focus:outline-none"
+                                aria-expanded="false" aria-haspopup="true">
+                                <img src="/static/images/flags/{{ 'gb' if lang == 'en' else ('cz' if lang == 'cs' else lang) }}.{{ 'png' if lang == 'sk' else 'svg' }}" alt="{{ lang|upper }}"
+                                    class="h-3.5 w-auto shadow-sm rounded-sm">
+                                <span class="uppercase tracking-wide font-bold">{{ lang }}</span>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            
+                            <div class="absolute right-0 mt-2 w-36 origin-top-right rounded-xl bg-white border border-slate-200 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[100] transform scale-95 group-hover:scale-100">
+                                <div class="py-1.5 p-1.5" role="menu" aria-orientation="vertical">
+                                    <a href="{{ get_lang_url(current_path, 'en') }}" onclick="document.cookie='preferred_lang=en;path=/;max-age=31536000'"
+                                        class="flex items-center gap-3 px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors group/item"
+                                        role="menuitem">
+                                         <img src="/static/images/flags/gb.svg" alt="EN"
+                                             class="h-4 w-auto rounded-sm shadow-sm">
+                                         <span class="font-medium">English</span>
+                                     </a>
+                                     <a href="{{ get_lang_url(current_path, 'cs') }}" onclick="document.cookie='preferred_lang=cs;path=/;max-age=31536000'"
+                                         class="flex items-center gap-3 px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors group/item"
+                                         role="menuitem">
+                                         <img src="/static/images/flags/cz.svg" alt="CZ"
+                                             class="h-4 w-auto rounded-sm shadow-sm">
+                                         <span class="font-medium">Čeština</span>
+                                     </a>
+                                     <a href="{{ get_lang_url(current_path, 'sk') }}" onclick="document.cookie='preferred_lang=sk;path=/;max-age=31536000'"
+                                         class="flex items-center gap-3 px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors group/item"
+                                         role="menuitem">
+                                         <img src="/static/images/flags/sk.png" alt="SK"
+                                             class="h-4 w-auto rounded-sm shadow-sm">
+                                         <span class="font-medium">Slovenčina</span>
+                                     </a>
+                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="w-full py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto w-full">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs text-slate-400">
+                {{ t.base.copyright|safe }}
+            </p>
+        </div>
+    </footer>
+
+    
+
+    {% block scripts %}{% endblock %}
+
+    <script>
+        </script>
+    {% include 'cookie_consent.html' %}
+</body>
+
+</html>

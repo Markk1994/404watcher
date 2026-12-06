@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.login_page.seo.title }}</title>
+    <meta name="description"
+        content="{{ t.login_page.seo.meta_description }}">
+    <link rel="canonical" href="{{ base_url }}{{ current_path }}" />
+    <link rel="alternate" hreflang="en" href="{{ base_url }}{{ get_lang_url(current_path, 'en') }}" />
+    <link rel="alternate" hreflang="cs" href="{{ base_url }}{{ get_lang_url(current_path, 'cs') }}" />
+    <link rel="alternate" hreflang="sk" href="{{ base_url }}{{ get_lang_url(current_path, 'sk') }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ base_url }}{{ get_lang_url(current_path, 'en') }}" />
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ base_url }}{{ current_path }}">
+    <meta property="og:title" content="{{ t.login_page.seo.title }}">
+    <meta property="og:description"
+        content="{{ t.login_page.seo.meta_description }}">
+    {% if facebook_app_id %}<meta property="fb:app_id" content="{{ facebook_app_id }}">{% endif %}
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ base_url }}{{ current_path }}">
+    <meta property="twitter:title" content="{{ t.login_page.seo.title }}">
+    <meta property="twitter:description"
+        content="{{ t.login_page.seo.meta_description }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='/favicon.ico') }}?v=4">
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/favicon.png') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='/apple-touch-icon.png') }}?v=4">
+    <link rel="stylesheet" href="/static/css/tailwind.css?v=20260717b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #2563eb;
+            --navy: #0f172a;
+            --slate: #64748b;
+            --studio-bg: #ffffff;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: var(--slate);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-bg-motif {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 800px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top left, black 30%, transparent 80%);
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .grid-pattern::after {
+            content: '';
+            position: absolute;
+            left: var(--mouse-x, -100px);
+            top: var(--mouse-y, -100px);
+            width: 50px;
+            height: 50px;
+            background: #e11d48;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body:hover .grid-pattern::after {
+            opacity: 1;
+        }
+
+        .studio-card {
+            background: #ffffff !important;
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #f1f5f9;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .hero-grad {
+            color: var(--navy) !important;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .bleeding {
+            color: #e11d48;
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-login-fix { padding-top: 80px !important; }
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen">
+    <div class="hero-bg-motif">
+        <div class="grid-pattern"></div>
+    </div>
+
+    {% include 'navbar_dark.html' %}
+    
+    <div class="min-h-screen flex items-center justify-center p-6 pt-24 mobile-login-fix relative z-10">
+        <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+            <!-- Left Side: Promo/Info -->
+            <div class="hidden lg:block space-y-8 relative z-10">
+                <div
+                    class="inline-block px-4 py-1.5 text-xs font-extrabold text-rose-500 uppercase tracking-widest bg-rose-50 rounded-full border border-rose-100">
+                    {{ t.login_page.badge }}
+                </div>
+                <h1 class="text-4xl font-black hero-grad leading-[1.1] whitespace-nowrap">
+                    {{ t.login_page.h1 | safe }}
+                </h1>
+                <p class="text-xl text-slate-500 leading-relaxed max-w-lg font-medium">
+                    {{ t.login_page.subtitle }}
+                </p>
+            </div>
+
+            <!-- Right Side: Login Form -->
+            <div class="w-full max-w-md mx-auto relative z-10">
+                <div class="studio-card shadow-xl !p-10">
+                    <div class="text-center mb-10">
+                        <div
+                            class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center font-black text-white text-2xl shadow-lg shadow-blue-500/20 mx-auto mb-6">
+                            4W
+                        </div>
+                        <h2 class="text-2xl md:text-3xl whitespace-nowrap font-black text-slate-900 leading-tight mb-2">{{ t.login_page.form_h2 }}</h2>
+                        <p class="text-sm text-slate-500 font-medium">{{ t.login_page.form_subtitle }}</p>
+                    </div>
+
+                    {% set prefix = '' if lang == 'en' else '/' + lang %}
+                    <div class="space-y-6">
+                        <button onclick="loginWithFacebook()"
+                            class="w-full flex justify-center items-center gap-3 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] py-5 px-4 text-sm md:text-base whitespace-nowrap font-black text-white shadow-lg transition-all active:scale-95 hover:translate-y-[-2px]">
+                            <svg class="h-6 w-6 md:h-5 md:w-5 flex-shrink-0 text-white" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                            {{ t.login_page.fb_btn }}
+                        </button>
+
+                        {% set trust_parts = t.login_page.trust_text.split('·') %}
+                        <p class="text-center text-slate-500 text-[11px] font-bold mt-4 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 uppercase tracking-wide">
+                             <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <span class="whitespace-nowrap">{{ trust_parts[0] | trim }}</span>
+                            <span class="hidden md:inline">·</span>
+                            <span class="basis-full md:hidden"></span>
+                            <span class="whitespace-nowrap">{{ trust_parts[1] | trim if trust_parts | length > 1 else '' }}</span>
+                        </p>
+
+                        <p class="text-center text-xs text-slate-500 leading-relaxed font-medium">
+                            {{ t.login_page.terms_pre }}
+                            <a href="{{ prefix }}/terms" class="text-slate-900 font-bold hover:underline">{{ t.login_page.terms_link }}</a> {{ t.login_page.terms_mid }}
+                            <a href="{{ prefix }}/privacy" class="text-slate-900 font-bold hover:underline">{{ t.login_page.privacy_link }}</a>.
+                        </p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="error-msg"
+                        class="mt-6 p-4 bg-red-50 border border-red-100 rounded-xl text-center text-sm text-red-600 hidden font-bold">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer_studio.html' %}
+
+    <!-- Facebook Login SDK -->
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId      : '{{ fb_app_id }}',
+                cookie     : true,
+                xfbml      : true,
+                version    : 'v24.0'
+            });
+        };
+
+        (function(d, s, id){
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) {return;}
+            js = d.createElement(s); js.id = id;
+            js.src = "https://connect.facebook.net/en_US/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+        function loginWithFacebook() {
+            FB.login(function (response) {
+                if (response.authResponse) {
+                    fetch('/auth/facebook', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ access_token: response.authResponse.accessToken })
+                    }).then(res => {
+                        if (res.ok) {
+                            return res.json();
+                        } else {
+                            showError("{{ t.login_page.error_server }}");
+                        }
+                    }).then(data => {
+                        if (!data) return;
+                        
+                        const targetUrl = "{% if lang == 'en' %}/dashboard{% else %}/{{ lang }}/dashboard{% endif %}";
+                        
+                        if (data.is_new_user && typeof gtag === 'function') {
+                            gtag('event', 'sign_up', {
+                                'method': 'Facebook',
+                                'event_callback': function () {
+                                    window.location.href = targetUrl;
+                                }
+                            });
+                            if (typeof fbq === 'function') {
+                                fbq('track', 'Lead');
+                            }
+                            setTimeout(function () { window.location.href = targetUrl; }, 2000);
+                        } else {
+                            window.location.href = targetUrl;
+                        }
+                    }).catch(err => showError("{{ t.login_page.error_comm }}"));
+                }
+            }, { scope: 'public_profile,email,ads_read' });
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('error-msg');
+            if (el) {
+                el.innerText = msg;
+                el.classList.remove('hidden');
+            }
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const motif = document.querySelector('.hero-bg-motif');
+            if (!motif) return;
+            const rect = motif.getBoundingClientRect();
+            const rawX = e.clientX - rect.left;
+            const rawY = e.clientY - rect.top;
+            const snapX = Math.floor(rawX / 50) * 50;
+            const snapY = Math.floor(rawY / 50) * 50;
+            motif.style.setProperty('--mouse-x', `${snapX}px`);
+            motif.style.setProperty('--mouse-y', `${snapY}px`);
+        });
+    </script>
+
+    {% include 'cookie_consent.html' %}
+</body>
+</html>

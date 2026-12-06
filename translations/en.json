@@ -1,0 +1,215 @@
+{
+  "footer": {
+    "brand_desc": "A unique automated tool that scans your Facebook Ads URLs every hour and alerts you the moment a landing page breaks.",
+    "company": "Company",
+    "privacy_policy": "Privacy Policy",
+    "terms_of_service": "Terms of Service",
+    "copyright": "© 2026 404Watcher. All rights reserved.",
+    "read_only_api": "Read-Only API Access",
+    "gdpr_compliant": "GDPR Compliant"
+  },
+  "cookie": {
+    "title": "We Value Your Privacy",
+    "text": "We use cookies to enhance your experience and analyze our traffic. By clicking the consent button, you allow the use of all cookies.",
+    "privacy_link": "Privacy Policy",
+    "accept_all": "Accept & Continue",
+    "accept_all_short": "Allow all",
+    "manage": "Customize",
+    "save_selected": "Save Selection",
+    "reject_all": "Reject all",
+    "settings_link": "Cookie settings",
+    "always_active": "(always active)",
+    "essential_title": "Strictly Necessary Cookies",
+    "essential_desc": "These cookies are necessary for the website to function and cannot be switched off in our systems. They are usually only set in response to actions made by you which amount to a request for services, such as setting your privacy preferences, logging in or filling in forms. Without these cookies, some parts of our site may not work.",
+    "essential_desc_short": "Required for the site to work, cannot be switched off.",
+    "analytics_title": "Analytics Cookies",
+    "analytics_desc": "These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site. All information these cookies collect is aggregated and therefore anonymous.",
+    "analytics_desc_short": "Anonymous measurement of traffic and site performance.",
+    "marketing_title": "Marketing Cookies",
+    "marketing_desc": "These cookies may be set through our site by our advertising partners (like Facebook). They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. They work by uniquely identifying your browser and internet device.",
+    "marketing_desc_short": "Relevant ads via partners (e.g. Facebook)."
+  },
+  "login_page": {
+    "seo": {
+      "title": "Sign In - 404Watcher",
+      "meta_description": "Sign in to manage your automated Facebook Ads landing page checks and view reports."
+    },
+    "badge": "Trusted by Agencies and Freelancers",
+    "h1": "Sign in to monitor<br>Facebook Ads URL.",
+    "subtitle": "The world's most advanced 404 checker for Facebook Ads. Protect your budget, automate your workflow.",
+    "form_h2": "Sign in to your account",
+    "form_subtitle": "Secure access via Meta Facebook Login",
+    "fb_btn": "Continue with Facebook",
+    "trust_text": "Meta verified app · Read-only access",
+    "terms_pre": "By continuing, you agree to our",
+    "terms_link": "Terms of Service",
+    "terms_mid": "and",
+    "privacy_link": "Privacy Policy",
+    "error_server": "Error signing in to server.",
+    "error_comm": "Error communicating with server."
+  },
+  "error_page": {
+    "title": "Page Not Found - 404Watcher",
+    "h2": "Page not found",
+    "p1": "Oops! Looks like this page has gone missing.",
+    "p2": "Ironically, that's exactly what our tool helps you avoid with your ads.",
+    "go_home": "Go Back Home",
+    "contact_support": "Contact Support"
+  },
+  "privacy_page": {
+    "seo": {
+      "title": "Privacy Policy - 404Watcher",
+      "meta_description": "Privacy Policy for 404Watcher. Learn how we protect your data, what we collect, and how we use cookies."
+    },
+    "back_to_home": "Back to Home",
+    "h1": "Privacy Policy",
+    "last_updated": "Last Updated: July 2026",
+    "h2_1": "1. Information We Collect",
+    "p1_1": "We believe in data minimization. We only collect the absolute minimum required to provide our service:",
+    "li1_1": "<strong class=\"text-slate-700\">Account Information:</strong> Your Name, Email Address, and Facebook User ID (via Facebook Login).",
+    "li1_2": "<strong class=\"text-slate-700\">Ad Data:</strong> Read-only access to your Meta Ad Accounts (Ads, Creatives, and Links) solely for the purpose of checking their validity.",
+    "li1_3": "<strong class=\"text-slate-700\">Technical Data:</strong> Essential cookies required for maintaining your secure session.",
+    "h2_2": "2. How We Use Your Data",
+    "p2_1": "We use your data exclusively to:<br>a) Authenticate your identity.<br>b) Scan your specified ad accounts for broken links.<br>c) Send you notifications about found issues.<br><strong class=\"text-slate-700\">We never sell your data to third parties.</strong>",
+    "h2_3": "3. Data Security",
+    "p3_1": "Your Meta Access Tokens are encrypted at rest using industry-standard AES-128 (Fernet) encryption.",
+    "h2_4": "4. Cookies & Analytics",
+    "p4_1": "We use the following types of cookies on our website:",
+    "li4_1": "<strong class=\"text-slate-700\">Essential Cookies:</strong> Required for authentication and maintaining your secure session (e.g., <code class=\"text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono\">access_token</code>). These cannot be disabled as they are necessary for the Service to function.",
+    "li4_2": "<strong class=\"text-slate-700\">Analytics & Advertising Cookies:</strong> We use Google Analytics (GA4), Google Ads Conversion Tracking, and Meta Pixel (Facebook Pixel) to understand how visitors interact with our website and to measure the effectiveness of our advertising campaigns (e.g., tracking successful sign-ups). These cookies and tracking pixels are <strong class=\"text-slate-900\">only activated if you click \"Accept All\"</strong> on our cookie consent banner. If you click \"Reject All\", no analytics or advertising cookies are set and no tracking data is sent to Google or Meta.",
+    "p4_2": "Your cookie preference is stored locally in your browser via <code class=\"text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono\">localStorage</code> (not as a cookie itself) for a maximum of 12 months, after which we ask for your consent again. You can change or withdraw your choice at any time by clicking \"Cookie settings\" in the website footer.",
+    "p4_3": "We do not use any remarketing pixels or third-party tracking scripts beyond Google Analytics and Meta Pixel.",
+    "h2_5": "5. Contact Us",
+    "p5_1": "If you have any questions about this Privacy Policy, please contact us at: <a href=\"mailto:{{SUPPORT_EMAIL}}\" class=\"text-[#f43f5e] hover:underline\">{{SUPPORT_EMAIL}}</a>."
+  },
+  "terms_page": {
+    "seo": {
+      "title": "Terms of Service - 404Watcher",
+      "meta_description": "Terms of Service for this 404Watcher instance: what the Service does, usage limits and disclaimers."
+    },
+    "back_to_home": "Back to Home",
+    "h1": "Terms of Service",
+    "last_updated": "Last Updated: February 2026",
+    "h2_1": "1. Acceptance of Terms",
+    "p1_1": "By accessing or using 404Watcher (\"the Service\"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Service. Service operator: {{SERVICE_OPERATOR}}.",
+    "h2_2": "2. Description of Service",
+    "p2_1": "404Watcher provides automated monitoring of the destination URLs (landing pages) used in your Meta (Facebook & Instagram) ads. The Service connects to Meta with read-only access, it never edits, pauses, creates, or publishes ads, and has no access to your payment methods or billing on Meta.",
+    "p2_2": "Checks run automatically every hour. In each run, the Service retrieves only the destination URLs of your active ads through the Meta Graph API and checks whether they load; it never changes your ads.",
+    "h2_5": "3. Disclaimer of Warranties",
+    "p5_1": "The Service is provided \"as is\" and \"as available\". We do not warrant that the Service will be uninterrupted or error-free. While we strive for high accuracy, we are not responsible for false positives or missed broken links due to external factors (e.g., website blocking, transient network issues).",
+    "h2_6": "4. Limitation of Liability",
+    "p6_1": "<strong class=\"text-slate-700\">To the maximum extent permitted by law, 404Watcher shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses.</strong>",
+    "p6_2": "<strong class=\"text-slate-700\">Service Accuracy Disclaimer:</strong> 404Watcher is an automated assistance tool designed to identify broken links with high accuracy. Like antibacterial products that catch 99% of bacteria, our tool is designed to catch the vast majority of issues. However, due to the complex nature of the internet, false positives or false negatives may occur.",
+    "p6_3": "The Service is provided as a supplementary tool to aid your workflow, not as a guaranteed replacement for human oversight. You remain solely responsible for your advertising campaigns and any budget spent on broken links that the Service might technically miss.",
+    "h2_7": "5. Contact",
+    "p7_1_pre": "For any support queries, please contact us at ",
+    "p7_1_mid": " or visit our ",
+    "p7_1_link": "Contact page",
+    "p7_1_post": "."
+  },
+  "base": {
+    "logout": "Logout",
+    "copyright": "© 2026 404Watcher App. All rights reserved."
+  },
+  "dashboard": {
+    "header": {
+      "title": "DASHBOARD",
+      "welcome": "Welcome to 404Watcher dashboard.<br>Below you'll find a summary of recent checks."
+    },
+    "status": {
+      "check_in_progress": "Check in progress...",
+      "checking_campaigns": "Checking your campaigns. Remaining accounts: <strong>{count}</strong>",
+      "issues_found": "Attention! Issues Found",
+      "last_bulk_scanned": "The last <strong>bulk</strong> check scanned <strong>{count}</strong> Facebook Ad accounts and found <strong>{issues}</strong> broken links.",
+      "checked": "Checked: {time}",
+      "never": "Never",
+      "run_bulk_check": "Run Bulk Check",
+      "all_good": "All Facebook Ad accounts look good",
+      "all_good_desc": "The last check scanned <strong>{count}</strong> Facebook Ad accounts and found no broken links. Great job!",
+      "latest_check": "Latest check:"
+    },
+    "stats": {
+      "monitored": "Monitored",
+      "accounts": "Accounts",
+      "last_check": "Last Check",
+      "manual_checks": "Manual Checks",
+      "left": "left",
+      "alerts": "Alerts",
+      "broken_links": "Broken Links"
+    },
+    "tabs": {
+      "accounts": "Facebook Ads Accounts",
+      "notifications": "Notifications",
+      "account": "Account"
+    },
+    "accounts": {
+      "management": "Ad Accounts Monitor Management",
+      "search_client": "Search client...",
+      "load_ad_accounts": "Load Ad Accounts",
+      "load_ad_accounts_help": "Fetches the latest list of Ad Accounts connected to your Facebook profile.",
+      "select_all": "Select All",
+      "select_all_help": "Select all synced advertising accounts for monitoring, up to the account limit of this instance.",
+      "deselect_all": "Deselect All",
+      "deselect_all_help": "Deselect all currently selected advertising accounts.",
+      "table_ad_account": "Ad Account",
+      "table_campaign": "Campaign",
+      "table_ad_id": "Ad ID",
+      "table_broken_link": "Broken Link",
+      "table_error_type": "Error Type",
+      "history": "History",
+      "monitor": "Monitor",
+      "monitor_help": "Enable automatic hourly checks for this account.",
+      "check_now": "Check Now",
+      "check_now_upgrade": "Check Now",
+      "check_now_help": "Trigger an immediate manual scan of all active ads in this account.",
+      "no_accounts": "You haven't added any accounts yet. Click \"Load Ad Accounts\" to sync from Facebook."
+    },
+    "settings": {
+      "email_title": "Email Notification Settings",
+      "email_desc": "Add email addresses to receive notifications about broken links.",
+      "add": "Add",
+      "placeholder": "example@email.com",
+      "email_pref_title": "Email Report Frequency",
+      "email_pref_desc": "Choose how often you want to receive email notifications about your ads status.",
+      "email_pref_all": "Every scan (receive confirmation even with 0 errors)",
+      "email_pref_errors": "Only when errors found (recommended)",
+      "email_pref_save": "Save Preferences",
+      "email_pref_success": "Settings saved successfully."
+    },
+    "account": {
+      "fb_user": "Facebook User",
+      "active": "Active",
+      "member_since": "Member Since",
+      "danger_zone": "Danger Zone",
+      "delete_title": "Delete Account",
+      "delete_desc": "Permanently remove your account and all associated data, including monitoring history and reports. This action cannot be undone.",
+      "delete_btn": "Delete Account"
+    },
+    "modals": {
+      "delete_title": "Delete your account?",
+      "delete_desc": "This will permanently delete your profile <strong>{name}</strong> and all data associated with your 404Watcher account.",
+      "delete_li1": "All monitoring history will be wiped",
+      "delete_li2": "Email notifications will stop immediately",
+      "delete_li3": "Your access to the platform will be terminated",
+      "delete_sure": "Are you absolutely sure you want to proceed?",
+      "delete_confirm": "Confirm Deletion",
+      "delete_cancel": "Cancel"
+    },
+    "js": {
+      "never": "Never",
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning",
+      "acc_enabled": "Account enabled",
+      "acc_disabled": "Account disabled",
+      "limit_reached": "Limit Reached",
+      "del_failed": "Failed to delete account",
+      "conn_failed": "Connection failed",
+      "no_emails": "No emails configured.",
+      "remove": "Remove",
+      "err_add_email": "Error adding email",
+      "sure": "Are you sure?",
+      "sync_failed": "Sync failed."
+    }
+  }
+}
